@@ -13,12 +13,20 @@
 //  audioThumb: (optioneel) afbeelding voor het vierkantje rechtsonder (anders de avatar)
 // ============================================================
 window.ME = "";        // jouw profielfoto rechtsonder, bv. "ik.jpg" in de map videos
-window.FRIENDS = [];  // 3 fotootjes naast "Vrienden", bv. ["a.jpg","b.jpg","c.jpg"]
+window.FRIENDS = ["pf_lukas.jpg", "pf_willem.jpg", "pf_jade.jpg"];  // fotootjes naast "Vrienden"
 
 window.REELS = [
   { src: "reel1.mp4", user: "tom.devos",       follow: true,  caption: "Zondagse rit 🚗💨 #vroemvroem",        likes: "12,4K", comments: "318",   reposts: "",    shares: "1.204", followedBy: "jonasvdb",      others: "214",   sponsored: false },
   { src: "reel2.mp4", user: "lotte_en_co",     follow: true,  caption: "Het moet haalbaar blijven he 😅",        likes: "8.912", comments: "142",   reposts: "",    shares: "587",   followedBy: "marie.peeters", others: "1.847", sponsored: false },
   { src: "reel3.mp4", user: "jonasvdb",        follow: true,  caption: "Voorrang van rechts!! #verkeer",         likes: "45,1K", comments: "1.021", reposts: "312", shares: "6.310", followedBy: "",              others: "",      sponsored: false },
+  // ---- pagina "Voorgesteld voor jou" (staat tussen reel 3 en reel 4) ----
+  { type: "suggest", title: "Voorgesteld voor jou", subtitle: "Volg accounts die je misschien kent",
+    people: [
+      { user: "lukas.lelie",     name: "Lukas Lelie",     avatar: "pf_lukas.jpg",      sub: "Gevolgd door jonasvdb + 12" },
+      { user: "willem.leyssens", name: "Willem Leyssens", avatar: "pf_willem.jpg",     sub: "Gevolgd door tom.devos + 4" },
+      { user: "jade",            name: "Jade",            avatar: "pf_jade.jpg",       sub: "Voorgesteld voor jou" },
+      { user: "naam.invullen",   name: "Naam invullen",   avatar: "pf_afbeelding.jpg", sub: "Nieuw account" }
+    ] },
   { src: "reel4.mp4", user: "marie.peeters",   follow: true,  caption: "Kalm blijven 🧘‍♀️",                        likes: "85",    comments: "1",     reposts: "",    shares: "6",     followedBy: "bram.official", others: "96",    sponsored: true  },
   { src: "reel5.mp4", user: "bram.official",   follow: true,  verified: true,  caption: "Wie herkent dit? 😂 #relatable",         likes: "101K",  comments: "2.874", reposts: "1.022", shares: "14,2K", followedBy: "",            others: "",      sponsored: false },
   { src: "reel6.mp4", user: "sofie.verhaegen", follow: true,  caption: "Nog een toertje? 🏁",                    likes: "27,8K", comments: "496",   reposts: "",    shares: "3.095", followedBy: "tom.devos",     others: "58",    sponsored: false },

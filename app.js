@@ -48,6 +48,7 @@
   if (window.ME) document.querySelector(".me").style.backgroundImage = "url('videos/" + window.ME + "')";
 
   window.REELS.forEach(function (r, i) {
+    if (r.type === "suggest") { feed.appendChild(buildSuggest(r)); return; }
     var el = document.createElement("section");
     el.className = "reel";
     el.innerHTML =
@@ -79,6 +80,35 @@
     feed.appendChild(el);
     setup(el, r);
   });
+
+  function buildSuggest(r) {
+    var el = document.createElement("section");
+    el.className = "reel suggest";
+    var cards = (r.people || []).map(function (p, k) {
+      return '<div class="scard">' +
+        '<button class="sx" aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="#a8a8a8" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
+        '<div class="sav" style="' + pic(p.avatar, k + 2) + '"></div>' +
+        '<div class="sname">' + esc(p.name) + '</div>' +
+        '<div class="suser">' + esc(p.user) + '</div>' +
+        '<div class="ssub">' + esc(p.sub || "") + '</div>' +
+        '<button class="sfollow">Volgen</button>' +
+      '</div>';
+    }).join("");
+    el.innerHTML =
+      '<div class="sbox">' +
+        '<div class="shead"><div><div class="stitle">' + esc(r.title || "") + '</div>' +
+        '<div class="ssubtitle">' + esc(r.subtitle || "") + '</div></div>' +
+        '<span class="sall">Alles bekijken</span></div>' +
+        '<div class="srow">' + cards + '</div>' +
+      '</div>';
+    Array.prototype.forEach.call(el.querySelectorAll(".sfollow"), function (b) {
+      b.addEventListener("click", function () { b.classList.toggle("on"); b.textContent = b.classList.contains("on") ? "Volgend" : "Volgen"; });
+    });
+    Array.prototype.forEach.call(el.querySelectorAll(".sx"), function (b) {
+      b.addEventListener("click", function () { var c = b.parentNode; c.style.transition = "opacity .25s,transform .25s"; c.style.opacity = 0; c.style.transform = "scale(.9)"; setTimeout(function () { c.remove(); }, 250); });
+    });
+    return el;
+  }
 
   function setup(el, r) {
     var v = el.querySelector("video");
