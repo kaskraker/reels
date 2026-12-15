@@ -136,3 +136,15 @@ body.scrolling .top{opacity:0}
   background:conic-gradient(from 200deg,#feda75,#fa7e1e,#d62976,#962fbf,#feda75);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .caption:empty{display:none}
+
+.whocol{display:flex;flex-direction:column;min-width:0;margin-left:9px}
+.wholine{display:flex;align-items:center}
+.whocol .name{margin-left:0}
+.music{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:13.5px;color:rgba(255,255,255,.82);max-width:240px}
+.music svg{width:13px;height:13px;flex:none}
+.music span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.liked{max-width:100%}
+.minis{display:flex;flex:none}
+.minis i{width:18px;height:18px;border-radius:50%;margin-left:-5px;background-size:cover;background-position:center;box-shadow:0 0 0 1.5px rgba(0,0,0,.25)}
+.minis i:first-child{margin-left:0}
+.liked b{color:rgba(255,255,255,.9)}

@@ -13,7 +13,7 @@
 //  audioThumb: (optioneel) afbeelding voor het vierkantje rechtsonder (anders de avatar)
 // ============================================================
 // verhoog dit getal als je een video vervangt door een nieuwe met dezelfde naam
-window.VIDEO_VERSION = 8;
+window.VIDEO_VERSION = 10;
 
 window.ME = "";        // jouw profielfoto rechtsonder, bv. "ik.jpg" in de map videos
 window.FRIENDS = ["pf_lukas.jpg", "pf_willem.jpg", "pf_jade.jpg"];  // fotootjes naast "Vrienden"
@@ -32,6 +32,9 @@ window.KNOWN_AVATARS = {
 
 window.REELS = [
   { src: "reel1.mp4", user: "crazy.casperrr", avatar: "crazykasper.jpg", verified: true, follow: true, caption: "", likes: "48,2K", comments: "1.312", reposts: "2.107", shares: "5.844", followedBy: "lukas.lelie",   others: "3.512", sponsored: false },
+  { src: "kamelen.mp4", user: "sporza.be", avatar: "sporza_pf.jpg", audioThumb: "sporza_pf.jpg", verified: true, follow: false,
+    music: "Originele audio · sporza.be", caption: "Spannende ontknoping in de woestijn 🐪 #kamelenrace", likes: "4.157", comments: "23", reposts: "26", shares: "1.440",
+    likedBy: "lukas.lelie", likedOthers: "4.156", likedAvatars: ["lukas.lelie", "ella.leyers", "vincentvoeten"] },
   { src: "reel2.mp4", user: "lotte_en_co",     follow: true,  caption: "Het moet haalbaar blijven he 😅",        likes: "8.912", comments: "142",   reposts: "",    shares: "587",   followedBy: "willem.leyssens", others: "1.847", sponsored: false },
   { src: "reel3.mp4", user: "jonasvdb",        follow: true,  caption: "Voorrang van rechts!! #verkeer",         likes: "45,1K", comments: "1.021", reposts: "312", shares: "6.310", followedBy: "ella.leyers",   others: "402",      sponsored: false },
   // ---- pagina "Voorgesteld voor jou" (staat tussen reel 3 en reel 4) ----

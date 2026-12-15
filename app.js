@@ -11,6 +11,7 @@
     repost: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12V9.5a3 3 0 0 1 3-3h11"/><path d="m15.5 3.5 3 3-3 3"/><path d="M19.5 12v2.5a3 3 0 0 1-3 3h-11"/><path d="m8.5 20.5-3-3 3-3"/></svg>',
     send: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3.4 4.2h17.4L11.6 20.6 9.8 11.4z"/><path d="M9.8 11.4 20.8 4.2"/></svg>',
     ext: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2h5"/><path d="M14.5 3.5h6v6M20.5 3.5 11 13"/></svg>',
+    note: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M9 3.5v11.2A3.3 3.3 0 1 0 11 17.6V8.2l9-2V14a3.3 3.3 0 1 0 2 2.9V1.8z"/></svg>',
     menu: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M8 15h12"/></svg>',
     on: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9.5v5h3.5L11.5 19V5L6.5 9.5z"/><path d="M14.5 8.5a5 5 0 0 1 0 7M17 6a8.5 8.5 0 0 1 0 12" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>',
     off: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9.5v5h3.5L11.5 19V5L6.5 9.5z"/><path d="m15 9.5 5 5m0-5-5 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>'
@@ -72,12 +73,17 @@
       '<div class="meta">' +
         (r.cta ? '<div class="cta" style="background:' + esc(r.ctaColor || "#d94848") + '"><span>' + esc(r.cta) + '</span>' + ICON.ext + '</div>' : '') +
         '<div class="who"><div class="avatar' + (r.ring ? ' ring' : '') + '" style="' + pic(r.avatar, i) + '"></div>' +
-          '<span class="name">' + esc(r.user) + '</span>' + (r.verified ? BADGE : '') +
+          '<div class="whocol"><div class="wholine"><span class="name">' + esc(r.user) + '</span>' + (r.verified ? BADGE : '') +
           (r.follow ? '<button class="follow">Volgen</button>' : '') + '</div>' +
+          (r.music ? '<div class="music">' + ICON.note + '<span>' + esc(r.music) + '</span></div>' : '') +
+          '</div></div>' +
         (r.image
           ? '<div class="caprow"><div class="caption">' + esc(r.caption) + '</div>' + (r.sponsored ? '<span class="spons">Gesponsord</span>' : '') + '</div>'
           : '<div class="caption">' + esc(r.caption) + '</div>') +
-        ((r.followedBy || (r.sponsored && !r.image)) ?
+        (r.likedBy ? '<div class="row"><div class="followed liked"><span class="minis">' +
+            (r.likedAvatars || [r.likedBy]).slice(0, 3).map(function (n, k) { return '<i style="' + pic(KNOWN[n] || n, i + k + 4) + '"></i>'; }).join("") +
+            '</span><span><b>' + esc(r.likedBy) + '</b> en <b>' + esc(r.likedOthers || "") + ' anderen</b> vinden dit leuk</span></div></div>' : '') +
+        ((!r.likedBy && (r.followedBy || (r.sponsored && !r.image))) ?
           '<div class="row">' +
             (r.followedBy ? '<div class="followed"><div class="mini" style="' + pic(r.followedByAvatar || KNOWN[r.followedBy], i + 3) + '"></div><span>Gevolgd door <b>' + esc(r.followedBy) + '</b>' +
               (r.others ? ' en ' + esc(r.others) + ' anderen' : '') + '</span></div>' : '') +
