@@ -1,6 +1,8 @@
 (function () {
   var feed = document.getElementById("feed");
   var muted = false;            // eerst proberen met geluid, anders valt hij terug op stil
+  var autoMuted = false;        // true = iOS weigerde geluid bij autoplay, eerste aanraking zet het aan
+  var skipTap = false;
   var soundTried = false;
 
   var ICON = {
@@ -17,6 +19,7 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 
+  var KNOWN = window.KNOWN_AVATARS || {};
   function grad(i) { return "background-image:linear-gradient(135deg,hsl(" + ((i * 57 + 200) % 360) + ",65%,58%),hsl(" + ((i * 57 + 250) % 360) + ",60%,40%))"; }
   function pic(f, i) { return f ? "background-image:url('videos/" + esc(f) + "')" : grad(i); }
 
@@ -76,7 +79,7 @@
           : '<div class="caption">' + esc(r.caption) + '</div>') +
         ((r.followedBy || (r.sponsored && !r.image)) ?
           '<div class="row">' +
-            (r.followedBy ? '<div class="followed"><div class="mini" style="' + grad(i + 3) + '"></div><span>Gevolgd door <b>' + esc(r.followedBy) + '</b>' +
+            (r.followedBy ? '<div class="followed"><div class="mini" style="' + pic(r.followedByAvatar || KNOWN[r.followedBy], i + 3) + '"></div><span>Gevolgd door <b>' + esc(r.followedBy) + '</b>' +
               (r.others ? ' en ' + esc(r.others) + ' anderen' : '') + '</span></div>' : '') +
             (r.sponsored && !r.image ? '<span class="spons">Gesponsord</span>' : '') +
           '</div>' : '') +
@@ -158,6 +161,7 @@
       var moved = Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY);
       var dt = Date.now() - downT; downT = 0;
       if (moved > 12 || dt > 350) return;
+      if (skipTap) { skipTap = false; return; }
       var now = Date.now();
       if (now - lastTap < 300) {
         clearTimeout(tapTimer); lastTap = 0;
@@ -180,7 +184,7 @@
       var p = v.play();
       if (p && p.catch) p.catch(function () {
         // autoplay met geluid geweigerd -> stil starten
-        muted = true; v.muted = true; v.play().catch(function () {});
+        muted = true; autoMuted = true; v.muted = true; v.play().catch(function () {});
       });
     };
     el._pause = function () { v.pause(); };
@@ -232,11 +236,18 @@
   Array.prototype.forEach.call(document.querySelectorAll(".reel"), function (r) { io.observe(r); });
 
   // eerste aanraking ontgrendelt geluid op toestellen die autoplay met geluid blokkeren
-  document.addEventListener("touchstart", function once() {
-    document.removeEventListener("touchstart", once);
-    if (muted) return;
-    applyMute();
-  }, { passive: true });
+  function unlock(e) {
+    if (!autoMuted) return;
+    autoMuted = false; muted = false;
+    if (e && e.type !== "scroll") skipTap = true;   // deze eerste tik niet ook als "geluid uit" tellen
+    Array.prototype.forEach.call(document.querySelectorAll("video"), function (v) {
+      v.muted = false;
+      var sec = v.closest(".reel");
+      if (sec && sec._active) v.play().catch(function () {});
+    });
+  }
+  ["touchend", "click", "pointerup", "keydown"].forEach(function (t) { document.addEventListener(t, unlock, true); });
+  feed.addEventListener("scroll", function () { if (autoMuted) setTimeout(function () { unlock({ type: "scroll" }); }, 0); }, { passive: true });
 
   // geen zoom of rubber-band
   document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
