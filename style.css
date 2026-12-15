@@ -135,3 +135,4 @@ body.scrolling .top{opacity:0}
 .avatar.ring::after{content:"";position:absolute;inset:-5px;border-radius:50%;padding:2.5px;
   background:conic-gradient(from 200deg,#feda75,#fa7e1e,#d62976,#962fbf,#feda75);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.caption:empty{display:none}
