@@ -205,6 +205,14 @@
     navigator.serviceWorker.register("sw.js").catch(function () {});
   }
 
+  // kop bovenaan verbergen zolang er gescrold wordt
+  var scrollT = null;
+  feed.addEventListener("scroll", function () {
+    document.body.classList.add("scrolling");
+    clearTimeout(scrollT);
+    scrollT = setTimeout(function () { document.body.classList.remove("scrolling"); }, 160);
+  }, { passive: true });
+
   // speel alleen de reel die in beeld is
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
