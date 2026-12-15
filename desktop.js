@@ -1,0 +1,66 @@
+// Op een pc: de app in een iPhone tonen (pc.html). Op een telefoon verandert er niets.
+(function () {
+  if (window.top === window.self) {
+    var pc = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(display-mode: standalone)").matches;
+    if (pc && location.hash !== "#vol") location.replace("pc.html");
+    return;
+  }
+  // in de iPhone-kader: zelfde veilige marges als op een echte iPhone
+  var root = document.documentElement;
+  root.classList.add("inphone");
+  root.style.setProperty("--safe-t", "54px");
+  root.style.setProperty("--safe-b", "34px");
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var feed = document.getElementById("feed"), busy = false, last = 0;
+    function index() { return Math.round(feed.scrollTop / feed.clientHeight); }
+    function go(i) {
+      i = Math.max(0, Math.min(feed.children.length - 1, i));
+      feed.scrollTo({ top: i * feed.clientHeight, behavior: "smooth" });
+    }
+    window.step = function (d) {
+      if (busy) return;
+      busy = true; go(index() + d);
+      setTimeout(function () { busy = false; }, 450);
+    };
+    // één beweging met scrollwiel of touchpad = één reel
+    window.wheelStep = function (e) {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      var now = Date.now(), fresh = now - last > 180;
+      last = now;
+      if (fresh && Math.abs(e.deltaY) > 3) window.step(e.deltaY > 0 ? 1 : -1);
+    };
+    feed.addEventListener("wheel", function (e) {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      e.preventDefault(); window.wheelStep(e);
+    }, { passive: false });
+    document.addEventListener("keydown", function (e) {
+      if (/Arrow(Up|Down)|^ $/.test(e.key)) { e.preventDefault(); window.step(e.key === "ArrowUp" ? -1 : 1); }
+    });
+
+    // met de muis slepen, zoals met je duim
+    var drag = null;
+    feed.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    feed.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0 || e.target.closest("button,.srow")) return;
+      drag = { y: e.clientY, top: feed.scrollTop, i: index(), moved: false };
+    });
+    addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var dy = e.clientY - drag.y;
+      if (!drag.moved && Math.abs(dy) < 8) return;
+      drag.moved = true;
+      feed.style.scrollSnapType = "none";
+      feed.scrollTop = drag.top - dy;
+    });
+    function release(e) {
+      if (!drag) return;
+      var d = drag, dy = e.clientY - d.y; drag = null;
+      if (!d.moved) return;
+      go(d.i + (Math.abs(dy) > 60 ? (dy < 0 ? 1 : -1) : 0));
+      setTimeout(function () { feed.style.scrollSnapType = ""; }, 500);
+    }
+    addEventListener("pointerup", release);
+    addEventListener("pointercancel", release);
+  });
+})();

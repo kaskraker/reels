@@ -161,6 +161,10 @@
       downT = Date.now(); downX = e.clientX; downY = e.clientY; held = false;
       hold = setTimeout(function () { held = true; el._held = true; v.pause(); }, 350);
     });
+    // wie sleept (met de muis) wil scrollen, niet pauzeren
+    el.addEventListener("pointermove", function (e) {
+      if (downT && !held && Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) > 12) clearTimeout(hold);
+    });
     function end(e, cancelled) {
       clearTimeout(hold);
       if (held) { held = false; el._held = false; v.play().catch(function () {}); return; }

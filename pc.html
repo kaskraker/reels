@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reels</title>
+<link rel="icon" href="icon-192.png">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#101012;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  body{display:flex;align-items:center;justify-content:center}
+  /* iPhone: scherm 393x852, rand 14px */
+  .phone{position:absolute;width:421px;height:880px;border-radius:70px;background:#000;
+    box-shadow:0 0 0 2px #6e6e73,0 0 0 5px #2c2c2e,0 30px 80px rgba(0,0,0,.6)}
+  .screen{position:absolute;left:14px;top:14px;width:393px;height:852px;border-radius:56px;overflow:hidden;background:#000}
+  iframe{display:block;width:393px;height:852px;border:0}
+  .status{position:absolute;left:0;right:0;top:0;height:54px;color:#fff;pointer-events:none;display:flex;align-items:center;justify-content:space-between;padding:4px 30px 0 46px;box-sizing:border-box}
+  .status b{font-size:17px;font-weight:600}
+  .island{position:absolute;left:50%;top:11px;width:125px;height:36px;margin-left:-62px;border-radius:20px;background:#000}
+  .home{position:absolute;left:50%;bottom:8px;width:139px;height:5px;margin-left:-70px;border-radius:3px;background:#fff;pointer-events:none}
+  .btn{position:absolute;width:4px;background:#3a3a3c;border-radius:2px}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <i class="btn" style="left:-8px;top:165px;height:34px"></i>
+  <i class="btn" style="left:-8px;top:230px;height:64px"></i>
+  <i class="btn" style="left:-8px;top:308px;height:64px"></i>
+  <i class="btn" style="right:-8px;top:265px;height:100px"></i>
+  <div class="screen">
+    <iframe id="app" src="index.html" allow="autoplay" title="Reels"></iframe>
+    <div class="status"><b id="clock"></b>
+      <svg width="78" height="14" viewBox="0 0 78 14" fill="#fff"><rect x="0" y="9" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M25 4.5a11 11 0 0 1 15 0l-2 2a8 8 0 0 0-11 0zM28.5 8a6 6 0 0 1 8 0l-4 4.5z"/><rect x="48" y="1" width="24" height="12" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".5"/><rect x="50" y="3" width="17" height="8" rx="2"/><rect x="74" y="5" width="2" height="4" rx="1" fill-opacity=".5"/></svg>
+    </div>
+    <div class="island"></div>
+    <div class="home"></div>
+  </div>
+</div>
+<script>
+  var phone = document.getElementById("phone"), app = document.getElementById("app");
+  function fit() { phone.style.transform = "scale(" + Math.min(1, (innerHeight - 30) / 890, (innerWidth - 30) / 437) + ")"; }
+  fit(); addEventListener("resize", fit);
+  function clock() { var d = new Date(); document.getElementById("clock").textContent = d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2); }
+  clock(); setInterval(clock, 5000);
+  // pijltjestoetsen en scrollwiel werken ook naast de telefoon
+  addEventListener("keydown", function (e) { if (app.contentWindow.step && /Arrow(Up|Down)|^ $/.test(e.key)) { e.preventDefault(); app.contentWindow.step(e.key === "ArrowUp" ? -1 : 1); } });
+  addEventListener("wheel", function (e) { if (app.contentWindow.wheelStep) app.contentWindow.wheelStep(e); }, { passive: true });
+</script>
+</body>
+</html>
