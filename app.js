@@ -5,7 +5,7 @@
 
   var ICON = {
     heart: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20.4S3.4 15.2 3.4 8.9A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.6 2.3c0 6.3-8.6 11.5-8.6 11.5z"/></svg>',
-    comment: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M20.5 12a8.5 8.5 0 1 0-3.6 6.95l3.6.95-.95-3.45A8.4 8.4 0 0 0 20.5 12z"/></svg>',
+    comment: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M19.6 16.2A8.6 8.6 0 1 0 16.4 19.4L20.8 20.6Z"/></svg>',
     repost: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12V9.5a3 3 0 0 1 3-3h11"/><path d="m15.5 3.5 3 3-3 3"/><path d="M19.5 12v2.5a3 3 0 0 1-3 3h-11"/><path d="m8.5 20.5-3-3 3-3"/></svg>',
     send: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3.4 4.2h17.4L11.6 20.6 9.8 11.4z"/><path d="M9.8 11.4 20.8 4.2"/></svg>',
     menu: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M8 15h12"/></svg>',
@@ -18,6 +18,23 @@
 
   function grad(i) { return "background-image:linear-gradient(135deg,hsl(" + ((i * 57 + 200) % 360) + ",65%,58%),hsl(" + ((i * 57 + 250) % 360) + ",60%,40%))"; }
   function pic(f, i) { return f ? "background-image:url('videos/" + esc(f) + "')" : grad(i); }
+
+  var BADGE = '<svg class="badge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#3897f0"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  // iPhone-beginschermapp: volledige schermhoogte gebruiken (anders zwarte balk onderaan)
+  function fitHeight() {
+    var standalone = window.navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+    var h = standalone ? Math.max(window.innerHeight, screen.height) : window.innerHeight;
+    document.documentElement.style.setProperty("--app-h", h + "px");
+  }
+  fitHeight();
+  window.addEventListener("resize", fitHeight);
+  window.addEventListener("orientationchange", function () { setTimeout(fitHeight, 300); });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".friends i"), function (el, k) {
+    var f = (window.FRIENDS || [])[k];
+    el.setAttribute("style", f ? "background-image:url('videos/" + f + "')" : grad(k + 5));
+  });
 
   if (window.ME) document.querySelector(".me").style.backgroundImage = "url('videos/" + window.ME + "')";
 
@@ -38,7 +55,7 @@
       '</div>' +
       '<div class="meta">' +
         '<div class="who"><div class="avatar" style="' + pic(r.avatar, i) + '"></div>' +
-          '<span class="name">' + esc(r.user) + '</span>' +
+          '<span class="name">' + esc(r.user) + '</span>' + (r.verified ? BADGE : '') +
           (r.follow ? '<button class="follow">Volgen</button>' : '') + '</div>' +
         '<div class="caption">' + esc(r.caption) + '</div>' +
         ((r.followedBy || r.sponsored) ?
@@ -48,6 +65,7 @@
             (r.sponsored ? '<span class="spons">Gesponsord</span>' : '') +
           '</div>' : '') +
       '</div>' +
+      '<div class="athumb" style="' + pic(r.audioThumb || r.avatar, i) + '"></div>' +
       '<div class="progress"><i></i></div>';
     feed.appendChild(el);
     setup(el, r);
@@ -81,7 +99,7 @@
     // tik = geluid aan/uit · dubbel tik = like · vasthouden = pauze
     var downT = 0, downX = 0, downY = 0, hold = null, held = false, lastTap = 0, tapTimer = null;
     el.addEventListener("pointerdown", function (e) {
-      if (e.target.closest(".actions,.follow,.nav")) return;
+      if (e.target.closest(".actions,.follow,.nav,.top")) return;
       downT = Date.now(); downX = e.clientX; downY = e.clientY; held = false;
       hold = setTimeout(function () { held = true; v.pause(); }, 350);
     });
