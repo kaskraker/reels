@@ -4,41 +4,49 @@
   var soundTried = false;
 
   var ICON = {
-    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20.4S3.4 15.2 3.4 8.9A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.6 2.3c0 6.300-8.600 11.500-8.600 11.500z"/></svg>',
-    comment: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M20.4 12a8.400 8.400 0 0 1-12.100 7.500L3.600 20.600l1.200-4.400A8.400 8.400 0 1 1 20.400 12z"/></svg>',
-    send: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m21 3.500-18 7 7 2.500 2.500 7z"/><path d="m10 13 4.500-4.500"/></svg>',
-    more: '<svg viewBox="0 0 24 24" fill="#fff"><circle cx="5" cy="12" r="1.700"/><circle cx="12" cy="12" r="1.700"/><circle cx="19" cy="12" r="1.700"/></svg>',
-    note: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M9 3v12.200A3.600 3.600 0 1 0 11 18.400V8h7V3z"/></svg>',
-    on: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9.500v5h3.500L11.500 19V5L6.500 9.500zM14.500 8.500a5 5 0 0 1 0 7M17 6a8.500 8.500 0 0 1 0 12" stroke="#fff" stroke-width="1.800" stroke-linecap="round" fill-opacity="1"/></svg>',
-    off: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9.500v5h3.500L11.500 19V5L6.500 9.500z"/><path d="m15 9.500 5 5m0-5-5 5" stroke="#fff" stroke-width="1.800" stroke-linecap="round"/></svg>'
+    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20.4S3.4 15.2 3.4 8.9A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.6 2.3c0 6.3-8.6 11.5-8.6 11.5z"/></svg>',
+    comment: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M20.5 12a8.5 8.5 0 1 0-3.6 6.95l3.6.95-.95-3.45A8.4 8.4 0 0 0 20.5 12z"/></svg>',
+    repost: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12V9.5a3 3 0 0 1 3-3h11"/><path d="m15.5 3.5 3 3-3 3"/><path d="M19.5 12v2.5a3 3 0 0 1-3 3h-11"/><path d="m8.5 20.5-3-3 3-3"/></svg>',
+    send: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3.4 4.2h17.4L11.6 20.6 9.8 11.4z"/><path d="M9.8 11.4 20.8 4.2"/></svg>',
+    menu: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M8 15h12"/></svg>',
+    on: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9.5v5h3.5L11.5 19V5L6.5 9.5z"/><path d="M14.5 8.5a5 5 0 0 1 0 7M17 6a8.5 8.5 0 0 1 0 12" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>',
+    off: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9.5v5h3.5L11.5 19V5L6.5 9.5z"/><path d="m15 9.5 5 5m0-5-5 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>'
   };
 
+
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  function grad(i) { return "background-image:linear-gradient(135deg,hsl(" + ((i * 57 + 200) % 360) + ",65%,58%),hsl(" + ((i * 57 + 250) % 360) + ",60%,40%))"; }
+  function pic(f, i) { return f ? "background-image:url('videos/" + esc(f) + "')" : grad(i); }
+
+  if (window.ME) document.querySelector(".me").style.backgroundImage = "url('videos/" + window.ME + "')";
 
   window.REELS.forEach(function (r, i) {
     var el = document.createElement("section");
     el.className = "reel";
-    var avatarStyle = r.avatar
-      ? "background-image:url('videos/" + esc(r.avatar) + "')"
-      : "background-image:linear-gradient(135deg,hsl(" + ((i * 57 + 200) % 360) + ",70%,55%),hsl(" + ((i * 57 + 260) % 360) + ",70%,45%))";
     el.innerHTML =
       '<video playsinline webkit-playsinline loop preload="auto" src="videos/' + esc(r.src) + '"></video>' +
-      '<div class="ph">Zet <b>&nbsp;' + esc(r.src) + '&nbsp;</b> in de map &ldquo;videos&rdquo;</div>' +
+      '<div class="ph">Zet&nbsp;<b>' + esc(r.src) + '</b>&nbsp;in de map \u201cvideos\u201d</div>' +
       '<div class="bigheart">' + ICON.heart.replace('fill="none" stroke="#fff"', 'fill="#ff3040" stroke="#ff3040"') + '</div>' +
       '<div class="flash"></div>' +
       '<div class="actions">' +
-        '<button class="act like">' + ICON.heart + '<span>' + esc(r.likes) + '</span></button>' +
-        '<button class="act">' + ICON.comment + '<span>' + esc(r.comments) + '</span></button>' +
-        '<button class="act">' + ICON.send + '<span>' + esc(r.shares) + '</span></button>' +
-        '<button class="act">' + ICON.more + '</button>' +
-        '<div class="audio-thumb"></div>' +
+        '<button class="act like">' + ICON.heart + '<span>' + esc(r.likes || "") + '</span></button>' +
+        '<button class="act">' + ICON.comment + '<span>' + esc(r.comments || "") + '</span></button>' +
+        '<button class="act">' + ICON.repost + '<span>' + esc(r.reposts || "") + '</span></button>' +
+        '<button class="act">' + ICON.send + '<span>' + esc(r.shares || "") + '</span></button>' +
+        '<button class="act menu">' + ICON.menu + '</button>' +
       '</div>' +
       '<div class="meta">' +
-        '<div class="who"><div class="avatar" style="' + avatarStyle + '"></div>' +
+        '<div class="who"><div class="avatar" style="' + pic(r.avatar, i) + '"></div>' +
           '<span class="name">' + esc(r.user) + '</span>' +
-          (r.follow ? '<button class="follow">Volg</button>' : '') + '</div>' +
+          (r.follow ? '<button class="follow">Volgen</button>' : '') + '</div>' +
         '<div class="caption">' + esc(r.caption) + '</div>' +
-        '<div class="audio">' + ICON.note + '<span>' + esc(r.audio) + '</span></div>' +
+        ((r.followedBy || r.sponsored) ?
+          '<div class="row">' +
+            (r.followedBy ? '<div class="followed"><div class="mini" style="' + grad(i + 3) + '"></div><span>Gevolgd door <b>' + esc(r.followedBy) + '</b>' +
+              (r.others ? ' en ' + esc(r.others) + ' anderen' : '') + '</span></div>' : '') +
+            (r.sponsored ? '<span class="spons">Gesponsord</span>' : '') +
+          '</div>' : '') +
       '</div>' +
       '<div class="progress"><i></i></div>';
     feed.appendChild(el);
@@ -62,7 +70,7 @@
     heartBtn.addEventListener("click", function (e) { e.stopPropagation(); setLike(!heartBtn.classList.contains("on")); });
 
     var fb = el.querySelector(".follow");
-    if (fb) fb.addEventListener("click", function (e) { e.stopPropagation(); fb.classList.toggle("on"); fb.textContent = fb.classList.contains("on") ? "Volgend" : "Volg"; });
+    if (fb) fb.addEventListener("click", function (e) { e.stopPropagation(); fb.classList.toggle("on"); fb.textContent = fb.classList.contains("on") ? "Volgend" : "Volgen"; });
     Array.prototype.forEach.call(el.querySelectorAll(".act:not(.like)"), function (b) { b.addEventListener("click", function (e) { e.stopPropagation(); }); });
 
     function showFlash() {
@@ -73,7 +81,7 @@
     // tik = geluid aan/uit · dubbel tik = like · vasthouden = pauze
     var downT = 0, downX = 0, downY = 0, hold = null, held = false, lastTap = 0, tapTimer = null;
     el.addEventListener("pointerdown", function (e) {
-      if (e.target.closest(".actions,.follow")) return;
+      if (e.target.closest(".actions,.follow,.nav")) return;
       downT = Date.now(); downX = e.clientX; downY = e.clientY; held = false;
       hold = setTimeout(function () { held = true; v.pause(); }, 350);
     });
