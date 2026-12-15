@@ -52,7 +52,7 @@
     var el = document.createElement("section");
     el.className = "reel";
     el.innerHTML =
-      '<video playsinline webkit-playsinline loop preload="auto" src="videos/' + esc(r.src) + '"></video>' +
+      '<video playsinline webkit-playsinline loop preload="auto" data-src="videos/' + esc(r.src) + '"></video>' +
       '<div class="ph">Zet&nbsp;<b>' + esc(r.src) + '</b>&nbsp;in de map \u201cvideos\u201d</div>' +
       '<div class="bigheart">' + ICON.heart.replace('fill="none" stroke="#fff"', 'fill="#ff3040" stroke="#ff3040"') + '</div>' +
       '<div class="flash"></div>' +
@@ -165,6 +165,7 @@
     el.addEventListener("pointercancel", function (e) { end(e, true); });
 
     el._play = function () {
+      if (!v.getAttribute("src")) return;
       v.currentTime = 0;
       v.muted = muted;
       var p = v.play();
@@ -180,11 +181,35 @@
     Array.prototype.forEach.call(document.querySelectorAll("video"), function (v) { v.muted = muted; });
   }
 
+  // alle video's vooraf volledig inladen (eerst de eerste, dan de rest op volgorde)
+  var VV = window.VIDEO_VERSION || 1;
+  function loadOne(v) {
+    var url = v.getAttribute("data-src") + "?v=" + VV;
+    return fetch(url).then(function (res) {
+      if (!res.ok) throw new Error(res.status);
+      return res.blob();
+    }).then(function (b) {
+      v.src = URL.createObjectURL(b);
+      v.load();
+      var sec = v.closest(".reel");
+      if (sec && sec._active) sec._play();
+    }).catch(function () {
+      var sec = v.closest(".reel"); if (sec) sec.classList.add("novideo");
+    });
+  }
+  var vids = Array.prototype.slice.call(document.querySelectorAll("video[data-src]"));
+  vids.reduce(function (p, v) { return p.then(function () { return loadOne(v); }); }, Promise.resolve());
+
+  // cache zodat een volgende keer openen meteen uit het toestel laadt
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  }
+
   // speel alleen de reel die in beeld is
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
-      if (en.isIntersecting && en.intersectionRatio >= 0.7) en.target._play && en.target._play();
-      else en.target._pause && en.target._pause();
+      if (en.isIntersecting && en.intersectionRatio >= 0.7) { en.target._active = true; en.target._play && en.target._play(); }
+      else { en.target._active = false; en.target._pause && en.target._pause(); }
     });
   }, { threshold: [0, 0.7, 1] });
   Array.prototype.forEach.call(document.querySelectorAll(".reel"), function (r) { io.observe(r); });
