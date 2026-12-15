@@ -8,6 +8,7 @@
     comment: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M19.6 16.2A8.6 8.6 0 1 0 16.4 19.4L20.8 20.6Z"/></svg>',
     repost: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12V9.5a3 3 0 0 1 3-3h11"/><path d="m15.5 3.5 3 3-3 3"/><path d="M19.5 12v2.5a3 3 0 0 1-3 3h-11"/><path d="m8.5 20.5-3-3 3-3"/></svg>',
     send: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3.4 4.2h17.4L11.6 20.6 9.8 11.4z"/><path d="M9.8 11.4 20.8 4.2"/></svg>',
+    ext: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2h5"/><path d="M14.5 3.5h6v6M20.5 3.5 11 13"/></svg>',
     menu: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M8 15h12"/></svg>',
     on: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9.5v5h3.5L11.5 19V5L6.5 9.5z"/><path d="M14.5 8.5a5 5 0 0 1 0 7M17 6a8.5 8.5 0 0 1 0 12" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>',
     off: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9.5v5h3.5L11.5 19V5L6.5 9.5z"/><path d="m15 9.5 5 5m0-5-5 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>'
@@ -52,8 +53,10 @@
     var el = document.createElement("section");
     el.className = "reel";
     el.innerHTML =
-      '<video playsinline webkit-playsinline loop preload="auto" data-src="videos/' + esc(r.src) + '"></video>' +
-      '<div class="ph">Zet&nbsp;<b>' + esc(r.src) + '</b>&nbsp;in de map \u201cvideos\u201d</div>' +
+      (r.image
+        ? '<img class="media" alt="" src="videos/' + esc(r.image) + '?v=' + (window.VIDEO_VERSION || 1) + '">'
+        : '<video playsinline webkit-playsinline loop preload="auto" data-src="videos/' + esc(r.src) + '"></video>') +
+      '<div class="ph">Zet&nbsp;<b>' + esc(r.image || r.src) + '</b>&nbsp;in de map \u201cvideos\u201d</div>' +
       '<div class="bigheart">' + ICON.heart.replace('fill="none" stroke="#fff"', 'fill="#ff3040" stroke="#ff3040"') + '</div>' +
       '<div class="flash"></div>' +
       '<div class="actions">' +
@@ -64,19 +67,23 @@
         '<button class="act menu">' + ICON.menu + '</button>' +
       '</div>' +
       '<div class="meta">' +
-        '<div class="who"><div class="avatar" style="' + pic(r.avatar, i) + '"></div>' +
+        (r.cta ? '<div class="cta" style="background:' + esc(r.ctaColor || "#d94848") + '"><span>' + esc(r.cta) + '</span>' + ICON.ext + '</div>' : '') +
+        '<div class="who"><div class="avatar' + (r.ring ? ' ring' : '') + '" style="' + pic(r.avatar, i) + '"></div>' +
           '<span class="name">' + esc(r.user) + '</span>' + (r.verified ? BADGE : '') +
           (r.follow ? '<button class="follow">Volgen</button>' : '') + '</div>' +
-        '<div class="caption">' + esc(r.caption) + '</div>' +
-        ((r.followedBy || r.sponsored) ?
+        (r.image
+          ? '<div class="caprow"><div class="caption">' + esc(r.caption) + '</div>' + (r.sponsored ? '<span class="spons">Gesponsord</span>' : '') + '</div>'
+          : '<div class="caption">' + esc(r.caption) + '</div>') +
+        ((r.followedBy || (r.sponsored && !r.image)) ?
           '<div class="row">' +
             (r.followedBy ? '<div class="followed"><div class="mini" style="' + grad(i + 3) + '"></div><span>Gevolgd door <b>' + esc(r.followedBy) + '</b>' +
               (r.others ? ' en ' + esc(r.others) + ' anderen' : '') + '</span></div>' : '') +
-            (r.sponsored ? '<span class="spons">Gesponsord</span>' : '') +
+            (r.sponsored && !r.image ? '<span class="spons">Gesponsord</span>' : '') +
           '</div>' : '') +
       '</div>' +
-      '<div class="athumb" style="' + pic(r.audioThumb || r.avatar, i) + '"></div>' +
-      '<div class="progress"><i></i></div>';
+      (r.image ? '' : '<div class="athumb" style="' + pic(r.audioThumb || r.avatar, i) + '"></div>' +
+      '<div class="progress"><i></i></div>');
+    if (r.image) el.classList.add("ad");
     feed.appendChild(el);
     setup(el, r);
   });
@@ -111,7 +118,9 @@
   }
 
   function setup(el, r) {
-    var v = el.querySelector("video");
+    var img = el.querySelector("img.media");
+    if (img) img.addEventListener("error", function () { el.classList.add("novideo"); });
+    var v = el.querySelector("video") || { pause: function () {}, play: function () { return Promise.resolve(); }, addEventListener: function () {}, getAttribute: function () { return null; }, muted: false };
     var bar = el.querySelector(".progress i");
     var heartBtn = el.querySelector(".act.like");
     var big = el.querySelector(".bigheart");
