@@ -92,6 +92,8 @@ body.scrolling .top{opacity:0}
 /* audio-vierkantje rechtsonder */
 .athumb{position:absolute;right:16px;bottom:calc(var(--above-nav) + 40px);z-index:5;width:28px;height:28px;border-radius:7px;border:2px solid #fff;background-size:cover;background-position:center}
 .meta .caption{padding-right:52px}
+.meta .row{padding-right:44px}
+.spons{white-space:nowrap}
 
 #dbg{position:fixed;left:8px;top:120px;z-index:99;background:rgba(0,0,0,.7);color:#0f0;font:12px/1.4 monospace;padding:6px 8px;border-radius:6px;white-space:pre}
 
