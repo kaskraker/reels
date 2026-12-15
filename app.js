@@ -3,6 +3,7 @@
   var muted = false;            // eerst proberen met geluid, anders valt hij terug op stil
   var autoMuted = false;        // true = iOS weigerde geluid bij autoplay, eerste aanraking zet het aan
   var skipTap = false;
+  var needsKick = false;        // iOS weigerde zelfs stil afspelen (bv. energiebesparingsmodus)
   var soundTried = false;
 
   var ICON = {
@@ -136,7 +137,7 @@
     var flash = el.querySelector(".flash");
 
     v.addEventListener("error", function () { el.classList.add("novideo"); });
-    v.addEventListener("timeupdate", function () { if (v.duration) bar.style.width = (v.currentTime / v.duration * 100) + "%"; });
+    el._bar = bar; el._video = v;
 
     function setLike(on) {
       heartBtn.classList.toggle("on", on);
@@ -158,11 +159,11 @@
     el.addEventListener("pointerdown", function (e) {
       if (e.target.closest(".actions,.follow,.nav,.top")) return;
       downT = Date.now(); downX = e.clientX; downY = e.clientY; held = false;
-      hold = setTimeout(function () { held = true; v.pause(); }, 350);
+      hold = setTimeout(function () { held = true; el._held = true; v.pause(); }, 350);
     });
     function end(e, cancelled) {
       clearTimeout(hold);
-      if (held) { held = false; v.play().catch(function () {}); return; }
+      if (held) { held = false; el._held = false; v.play().catch(function () {}); return; }
       if (cancelled || !downT) { downT = 0; return; }
       var moved = Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY);
       var dt = Date.now() - downT; downT = 0;
@@ -185,15 +186,20 @@
 
     el._play = function () {
       if (!v.getAttribute("src")) return;
-      v.currentTime = 0;
       v.muted = muted;
       var p = v.play();
       if (p && p.catch) p.catch(function () {
         // autoplay met geluid geweigerd -> stil starten
-        muted = true; autoMuted = true; v.muted = true; v.play().catch(function () {});
+        if (!muted) { muted = true; autoMuted = true; }
+        v.muted = true;
+        v.play().catch(function () { needsKick = true; });
       });
     };
-    el._pause = function () { v.pause(); };
+    el._pause = function () {
+      v.pause();
+      // terugspoelen gebeurt al buiten beeld, zodat de video bij terugkomen meteen kan starten
+      setTimeout(function () { if (!el._active) { try { v.currentTime = 0; } catch (e) {} if (el._bar) el._bar.style.width = "0"; } }, 350);
+    };
   }
 
   function applyMute() {
@@ -208,8 +214,9 @@
       if (!res.ok) throw new Error(res.status);
       return res.blob();
     }).then(function (b) {
-      v.src = URL.createObjectURL(b);
+      v.src = URL.createObjectURL(b) + "#t=0.001";   // eerste beeld meteen tonen
       v.load();
+      if (blessed) { blessed = false; }
       var sec = v.closest(".reel");
       if (sec && sec._active) sec._play();
     }).catch(function () {
@@ -235,14 +242,31 @@
   // speel alleen de reel die in beeld is
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
-      if (en.isIntersecting && en.intersectionRatio >= 0.7) { en.target._active = true; en.target._play && en.target._play(); }
-      else { en.target._active = false; en.target._pause && en.target._pause(); }
+      if (en.isIntersecting && en.intersectionRatio >= 0.5) {
+        if (!en.target._active) { en.target._active = true; en.target._play && en.target._play(); }
+      } else if (en.target._active || !en.isIntersecting) { en.target._active = false; en.target._pause && en.target._pause(); }
     });
-  }, { threshold: [0, 0.7, 1] });
+  }, { threshold: [0, 0.5, 1] });
   Array.prototype.forEach.call(document.querySelectorAll(".reel"), function (r) { io.observe(r); });
 
   // eerste aanraking ontgrendelt geluid op toestellen die autoplay met geluid blokkeren
+  var blessed = false;
+  function bless() {
+    if (blessed) return; blessed = true;
+    Array.prototype.forEach.call(document.querySelectorAll("video"), function (v) {
+      var sec = v.closest(".reel");
+      if (!v.getAttribute("src") || (sec && sec._active)) return;
+      var wasMuted = v.muted; v.muted = true;
+      var p = v.play();
+      if (p && p.then) p.then(function () { if (!(sec && sec._active)) v.pause(); v.muted = wasMuted; }).catch(function () {});
+    });
+  }
+  function kickActive() {
+    Array.prototype.forEach.call(document.querySelectorAll(".reel"), function (sec) { if (sec._active && sec._play) sec._play(); });
+  }
   function unlock(e) {
+    if (e && e.type !== "scroll") bless();
+    if (needsKick) { needsKick = false; kickActive(); }
     if (!autoMuted) return;
     autoMuted = false; muted = false;
     if (e && e.type !== "scroll") skipTap = true;   // deze eerste tik niet ook als "geluid uit" tellen
@@ -254,6 +278,19 @@
   }
   ["touchend", "click", "pointerup", "keydown"].forEach(function (t) { document.addEventListener(t, unlock, true); });
   feed.addEventListener("scroll", function () { if (autoMuted) setTimeout(function () { unlock({ type: "scroll" }); }, 0); }, { passive: true });
+
+  // voortgangsbalk elke frame bijwerken (vloeiend zoals in de echte app)
+  (function tick() {
+    Array.prototype.forEach.call(document.querySelectorAll(".reel"), function (sec) {
+      if (!sec._active || !sec._video || !sec._bar) return;
+      var v = sec._video;
+      if (v.duration) sec._bar.style.width = (v.currentTime / v.duration * 100) + "%";
+      // vastgelopen? opnieuw proberen
+      if (v.paused && !sec._held && v.readyState >= 2 && !document.hidden) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+    requestAnimationFrame(tick);
+  })();
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) kickActive(); });
 
   // geen zoom of rubber-band
   document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
