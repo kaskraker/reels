@@ -97,12 +97,14 @@ body.scrolling .top{opacity:0}
 
 /* pagina 'Voorgesteld voor jou' */
 .reel.suggest{background:#000 url('videos/bg_suggest.jpg') center/cover no-repeat;display:flex;align-items:center}
-.reel.suggest .scard{background:rgba(28,28,30,.72);border-color:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.reel.suggest .shead{text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.reel.suggest .sall{color:#fff}
+.reel.suggest .scard{background:rgba(28,28,30,.55);border-color:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .reel.suggest::after{display:none}
 .sbox{width:100%;margin-top:-40px}
 .shead{display:flex;align-items:flex-start;justify-content:space-between;padding:0 16px 14px}
 .stitle{font-size:17px;font-weight:700}
-.ssubtitle{font-size:13.5px;color:#a8a8a8;margin-top:3px}
+.ssubtitle{font-size:13.5px;color:rgba(255,255,255,.85);margin-top:3px}
 .sall{font-size:14px;font-weight:600;color:#4cb5f9;white-space:nowrap;margin-left:12px}
 .srow{display:flex;gap:8px;overflow-x:auto;padding:0 16px;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .srow::-webkit-scrollbar{display:none}
