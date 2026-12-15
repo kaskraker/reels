@@ -24,11 +24,20 @@
   // iPhone-beginschermapp: volledige schermhoogte gebruiken (anders zwarte balk onderaan)
   function fitHeight() {
     var standalone = window.navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
-    var h = standalone ? Math.max(window.innerHeight, screen.height) : window.innerHeight;
+    var h = window.innerHeight;
+    if (standalone) h = Math.max(h, screen.height, document.documentElement.clientHeight);
     document.documentElement.style.setProperty("--app-h", h + "px");
+    if (location.hash === "#debug") {
+      var d = document.getElementById("dbg") || document.body.appendChild(Object.assign(document.createElement("div"), { id: "dbg" }));
+      var cs = getComputedStyle(document.documentElement);
+      d.textContent = "standalone " + !!standalone + "\ninnerH " + innerHeight + "\nscreenH " + screen.height +
+        "\nclientH " + document.documentElement.clientHeight + "\napp-h " + h + "\nfeed " + Math.round(feed.getBoundingClientRect().top) + "→" + Math.round(feed.getBoundingClientRect().bottom);
+    }
   }
   fitHeight();
   window.addEventListener("resize", fitHeight);
+  window.addEventListener("load", fitHeight);
+  setTimeout(fitHeight, 500);
   window.addEventListener("orientationchange", function () { setTimeout(fitHeight, 300); });
 
   Array.prototype.forEach.call(document.querySelectorAll(".friends i"), function (el, k) {
