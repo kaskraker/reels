@@ -13,7 +13,7 @@
 //  audioThumb: (optioneel) afbeelding voor het vierkantje rechtsonder (anders de avatar)
 // ============================================================
 // verhoog dit getal als je een video vervangt door een nieuwe met dezelfde naam
-window.VIDEO_VERSION = 3;
+window.VIDEO_VERSION = 4;
 
 window.ME = "";        // jouw profielfoto rechtsonder, bv. "ik.jpg" in de map videos
 window.FRIENDS = ["pf_lukas.jpg", "pf_willem.jpg", "pf_jade.jpg"];  // fotootjes naast "Vrienden"
@@ -34,8 +34,8 @@ window.REELS = [
   { src: "reel5.mp4", user: "bram.official",   follow: true,  verified: true,  caption: "Wie herkent dit? 😂 #relatable",         likes: "101K",  comments: "2.874", reposts: "1.022", shares: "14,2K", followedBy: "",            others: "",      sponsored: false },
   // ---- reclame met een afbeelding (staat tussen reel 5 en reel 6) ----
   // image: afbeelding in "videos" (9:16, bv. 1080x1920) · cta: tekst op de knop · ctaColor: kleur van de knop
-  { image: "reclame.jpg", user: "merknaam", avatar: "", ring: true, verified: true, follow: true,
-    caption: "Hier komt de tekst van je reclame", cta: "Shoppen", ctaColor: "#d94848", sponsored: true,
+  { image: "reclame.jpg", user: "stoutesanta", avatar: "stoutesanta.jpg", ring: true, verified: true, follow: true,
+    caption: "Het foutste kerstcadeau van het jaar 🎅 Ontwerp je eigen shirt", cta: "Shoppen", ctaColor: "#c62f2f", sponsored: true,
     likes: "", comments: "", reposts: "", shares: "" },
   { src: "reel6.mp4", user: "sofie.verhaegen", follow: true,  caption: "Nog een toertje? 🏁",                    likes: "27,8K", comments: "496",   reposts: "",    shares: "3.095", followedBy: "tom.devos",     others: "58",    sponsored: false },
   { src: "reel7.mp4", user: "kasper.dm",       follow: false, caption: "Vroem vroem 🏎️",                         likes: "9.341", comments: "187",   reposts: "",    shares: "402",   followedBy: "",              others: "",      sponsored: false }
