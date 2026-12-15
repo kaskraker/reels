@@ -4,10 +4,10 @@
   var soundTried = false;
 
   var ICON = {
-    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20.4S3.4 15.2 3.4 8.9A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.6 2.3c0 6.3-8.6 11.5-8.6 11.5z"/></svg>',
-    comment: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M19.6 16.2A8.6 8.6 0 1 0 16.4 19.4L20.8 20.6Z"/></svg>',
-    repost: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12V9.5a3 3 0 0 1 3-3h11"/><path d="m15.5 3.5 3 3-3 3"/><path d="M19.5 12v2.5a3 3 0 0 1-3 3h-11"/><path d="m8.5 20.5-3-3 3-3"/></svg>',
-    send: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3.4 4.2h17.4L11.6 20.6 9.8 11.4z"/><path d="M9.8 11.4 20.8 4.2"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M12 20.4S3.4 15.2 3.4 8.9A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.6 2.3c0 6.3-8.6 11.5-8.6 11.5z"/></svg>',
+    comment: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M19.6 16.2A8.6 8.6 0 1 0 16.4 19.4L20.8 20.6Z"/></svg>',
+    repost: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12V9.5a3 3 0 0 1 3-3h11"/><path d="m15.5 3.5 3 3-3 3"/><path d="M19.5 12v2.5a3 3 0 0 1-3 3h-11"/><path d="m8.5 20.5-3-3 3-3"/></svg>',
+    send: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3.4 4.2h17.4L11.6 20.6 9.8 11.4z"/><path d="M9.8 11.4 20.8 4.2"/></svg>',
     menu: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M8 15h12"/></svg>',
     on: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9.5v5h3.5L11.5 19V5L6.5 9.5z"/><path d="M14.5 8.5a5 5 0 0 1 0 7M17 6a8.5 8.5 0 0 1 0 12" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>',
     off: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9.5v5h3.5L11.5 19V5L6.5 9.5z"/><path d="m15 9.5 5 5m0-5-5 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>'
