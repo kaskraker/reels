@@ -56,7 +56,7 @@ window.REELS = [
       { user: "birgit.aertgeerts", name: "Birgit Aertgeerts", avatar: "pf_birgit.jpg",  sub: "Voorgesteld voor jou" },
       { user: "bert.janssens",     name: "Bert Janssens",     avatar: "pf_bert.jpg",    sub: "Gevolgd door willem.leyssens + 2" }
     ] },
-  { src: "basgitaar.mp4", user: "kasperdumoulin", avatar: "kasper.jpg", verified: false, follow: true, caption: "Wie zegt dat een basgitaar geen strijkstok nodig heeft 🎻", likes: "1.204", comments: "58", reposts: "12", shares: "97", followedBy: "jade.mintjens", others: "96", sponsored: false },
+  { src: "basgitaar.mp4", user: "kasperdumoulin", avatar: "kasper.jpg", verified: false, follow: true, caption: "playing at the toots next friday, come and say hi", likes: "7", comments: "", reposts: "", shares: "1", followedBy: "", sponsored: false },
   { src: "reel5.mp4", user: "bram.official",   follow: true,  verified: true,  caption: "Wie herkent dit? 😂 #relatable",         likes: "101K",  comments: "2.874", reposts: "1.022", shares: "14,2K", followedBy: "vincentvoeten", others: "8.120",      sponsored: false },
   // ---- reclame met een afbeelding (staat tussen reel 5 en reel 6) ----
   // image: afbeelding in "videos" (9:16, bv. 1080x1920) · cta: tekst op de knop · ctaColor: kleur van de knop
