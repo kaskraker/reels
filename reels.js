@@ -15,7 +15,7 @@
 //  audioThumb: (optioneel) afbeelding voor het vierkantje rechtsonder (anders de avatar)
 // ============================================================
 // verhoog dit getal als je een video vervangt door een nieuwe met dezelfde naam
-window.VIDEO_VERSION = 20;
+window.VIDEO_VERSION = 21;
 
 // waar het einde van een video op de voortgangsbalk valt (0.5 = halverwege); de balk raakt nooit helemaal vol
 window.PROGRESS_END = 0.5;
@@ -27,7 +27,7 @@ window.FRIENDS = ["pf_lukas.jpg", "pf_willem.jpg", "pf_jade.jpg"];  // fotootjes
 window.KNOWN_AVATARS = {
   "lukas.lelie": "pf_lukas.jpg",
   "willem.leyssens": "pf_willem.jpg",
-  "jade": "pf_jade.jpg",
+  "jade.mintjens": "pf_jade.jpg",
   "kasperdumoulin": "kasper.jpg",
   "birgit.aertgeerts": "pf_birgit.jpg",
   "vincentvoeten": "pf_vincent.jpg",
@@ -50,13 +50,13 @@ window.REELS = [
     people: [
       { user: "lukas.lelie",     name: "Lukas Lelie",     avatar: "pf_lukas.jpg",      sub: "Gevolgd door jonasvdb + 12" },
       { user: "willem.leyssens", name: "Willem Leyssens", avatar: "pf_willem.jpg",     sub: "Gevolgd door tom.devos + 4" },
-      { user: "jade",            name: "Jade",            avatar: "pf_jade.jpg",       sub: "Voorgesteld voor jou" },
-      { user: "ella.leyers",       name: "Ella Leyers",       avatar: "pf_ella.jpg",    sub: "Gevolgd door jade + 31" },
+      { user: "jade.mintjens",   name: "Jade Mintjens",            avatar: "pf_jade.jpg",       sub: "Voorgesteld voor jou" },
+      { user: "ella.leyers",       name: "Ella Leyers",       avatar: "pf_ella.jpg",    sub: "Gevolgd door jade.mintjens + 31" },
       { user: "vincentvoeten",     name: "Vincent Voeten",    avatar: "pf_vincent.jpg", sub: "Gevolgd door lukas.lelie + 7" },
       { user: "birgit.aertgeerts", name: "Birgit Aertgeerts", avatar: "pf_birgit.jpg",  sub: "Voorgesteld voor jou" },
       { user: "bert.janssens",     name: "Bert Janssens",     avatar: "pf_bert.jpg",    sub: "Gevolgd door willem.leyssens + 2" }
     ] },
-  { src: "reel4.mp4", user: "marie.peeters",   follow: true,  caption: "Kalm blijven 🧘‍♀️",                        likes: "85",    comments: "1",     reposts: "",    shares: "6",     followedBy: "jade",          others: "96",    sponsored: true  },
+  { src: "reel4.mp4", user: "marie.peeters",   follow: true,  caption: "Kalm blijven 🧘‍♀️",                        likes: "85",    comments: "1",     reposts: "",    shares: "6",     followedBy: "jade.mintjens",          others: "96",    sponsored: true  },
   { src: "reel5.mp4", user: "bram.official",   follow: true,  verified: true,  caption: "Wie herkent dit? 😂 #relatable",         likes: "101K",  comments: "2.874", reposts: "1.022", shares: "14,2K", followedBy: "vincentvoeten", others: "8.120",      sponsored: false },
   // ---- reclame met een afbeelding (staat tussen reel 5 en reel 6) ----
   // image: afbeelding in "videos" (9:16, bv. 1080x1920) · cta: tekst op de knop · ctaColor: kleur van de knop
