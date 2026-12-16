@@ -57,7 +57,7 @@
   </div>
   <img id="hshadow" src="videos/hand.png" alt="">
   <img id="hand" src="videos/hand.png" alt="">
-  <div id="help">Spatie = hand scrolt naar volgende reel · ↑ = vorige · ↓ = volgende zonder hand · H = deze uitleg en muis verbergen</div>
+  <div id="help">Spatie = hand scrolt naar volgende reel · → = hand veegt kaartjes opzij (Voorgesteld voor jou) · ← = kaartjes terug · ↑ = vorige · ↓ = volgende zonder hand · H = deze uitleg en muis verbergen</div>
 </div>
 <script>
 (function () {
@@ -93,10 +93,17 @@
              filter: "brightness(0) blur(" + (4 + h * 0.3) + "px)", opacity: Math.max(0.25, 0.6 - h * 0.006) };
   }
   var busy = false;
-  function swipe() {
+  function swipe(dir) {
     if (busy) return;
+    var w = app.contentWindow, a, b;
+    if (dir === "h") {
+      var ri = w && w.rowInfo && w.rowInfo(); if (!ri) return;
+      var y = ri.top + ri.height * 0.55 - 426;           // hoogte van de kaartjes, t.o.v. midden scherm
+      a = onPhone(120, y); b = onPhone(-150, y + 6);      // veegt van rechts naar links
+    } else {
+      a = onPhone(0, TOUCH_Y * 852); b = onPhone(0, TOUCH_Y * 852 - SWIPE);
+    }
     busy = true;
-    var a = onPhone(0, TOUCH_Y * 852), b = onPhone(0, TOUCH_Y * 852 - SWIPE);
     var off = { x: a.x + 760, y: a.y + 820 };
     hand.style.visibility = "visible";
     var K = [ // [x, y, schaal, hoogte boven het glas, offset, easing]
@@ -111,13 +118,15 @@
     var opt = { duration: 1250, fill: "forwards" };
     var anim = hand.animate(K.map(function (k) { return Object.assign(pose(k[0], k[1], k[2]), { offset: k[4], easing: k[5] }); }), opt);
     hsh.animate(K.map(function (k) { return Object.assign(spose(k[0], k[1], k[2], k[3]), { offset: k[4], easing: k[5] }); }), opt);
-    setTimeout(function () { var w = app.contentWindow; if (w && w.step) w.step(1); }, 1250 * 0.40);
+    setTimeout(function () { if (dir === "h") { if (w.hstep) w.hstep(1); } else if (w && w.step) w.step(1); }, 1250 * 0.40);
     anim.onfinish = function () { hand.style.visibility = "hidden"; hsh.style.visibility = "hidden"; busy = false; };
   }
   window.swipe = swipe;
 
   function key(e) {
     if (e.key === " ") { e.preventDefault(); e.stopImmediatePropagation(); swipe(); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); e.stopImmediatePropagation(); swipe("h"); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); e.stopImmediatePropagation(); var w0 = app.contentWindow; if (w0 && w0.hstep) w0.hstep(-1); }
     else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
       e.preventDefault(); e.stopImmediatePropagation();
       var w = app.contentWindow; if (w && w.step) w.step(e.key === "ArrowUp" ? -1 : 1);

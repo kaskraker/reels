@@ -42,7 +42,7 @@
   function clock() { var d = new Date(); document.getElementById("clock").textContent = d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2); }
   clock(); setInterval(clock, 5000);
   // pijltjestoetsen en scrollwiel werken ook naast de telefoon
-  addEventListener("keydown", function (e) { if (app.contentWindow.step && /Arrow(Up|Down)|^ $/.test(e.key)) { e.preventDefault(); app.contentWindow.step(e.key === "ArrowUp" ? -1 : 1); } });
+  addEventListener("keydown", function (e) { if (app.contentWindow.hstep && /Arrow(Left|Right)/.test(e.key) && app.contentWindow.hstep(e.key === "ArrowRight" ? 1 : -1)) { e.preventDefault(); return; } if (app.contentWindow.step && /Arrow(Up|Down)|^ $/.test(e.key)) { e.preventDefault(); app.contentWindow.step(e.key === "ArrowUp" ? -1 : 1); } });
   addEventListener("wheel", function (e) { if (app.contentWindow.wheelStep) app.contentWindow.wheelStep(e); }, { passive: true });
 </script>
 </body>

@@ -62,5 +62,42 @@
     }
     addEventListener("pointerup", release);
     addEventListener("pointercancel", release);
+
+    // "Voorgesteld voor jou": kaartjes opzij bekijken (pijltjes links/rechts of slepen met de muis)
+    function activeRow() {
+      var el = feed.children[index()];
+      return el ? el.querySelector(".srow") : null;
+    }
+    window.rowInfo = function () {
+      var r = activeRow(); if (!r) return null;
+      var b = r.getBoundingClientRect(); return { top: b.top, height: b.height };
+    };
+    window.hstep = function (d) {
+      var r = activeRow(); if (!r) return false;
+      var card = r.querySelector(".scard"), w = card ? card.offsetWidth + 8 : 184;
+      r.scrollBy({ left: d * w, behavior: "smooth" });
+      return true;
+    };
+    document.addEventListener("keydown", function (e) {
+      if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && window.hstep(e.key === "ArrowRight" ? 1 : -1)) e.preventDefault();
+    });
+    var hd = null;
+    feed.addEventListener("pointerdown", function (e) {
+      var r = e.target.closest(".srow");
+      if (!r || e.pointerType !== "mouse" || e.button !== 0 || e.target.closest("button")) return;
+      hd = { r: r, x: e.clientX, left: r.scrollLeft, moved: false };
+    });
+    addEventListener("pointermove", function (e) {
+      if (!hd) return;
+      var dx = e.clientX - hd.x;
+      if (!hd.moved && Math.abs(dx) < 6) return;
+      hd.moved = true; hd.r.style.scrollSnapType = "none"; hd.r.scrollLeft = hd.left - dx;
+    });
+    addEventListener("pointerup", function () {
+      if (!hd) return;
+      var r = hd.r, card = r.querySelector(".scard"), w = card ? card.offsetWidth + 8 : 184; hd = null;
+      r.scrollTo({ left: Math.round(r.scrollLeft / w) * w, behavior: "smooth" });
+      setTimeout(function () { r.style.scrollSnapType = ""; }, 450);
+    });
   });
 })();
