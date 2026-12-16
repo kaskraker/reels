@@ -7,6 +7,6 @@ window.TIMING = {
   "reclame.jpg":     5,   // 5 s
   "reel1.mp4":       0,   // volledig
   "crazy_music.mp4": 3,   // eerste 3 s
-  "suggest":         4,   // hand veegt door de kaartjes
+  "suggest":         6,   // hand veegt door de kaartjes
   "redenen2.mp4":    0   // volledig
 };
