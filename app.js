@@ -207,7 +207,7 @@
     var flash = el.querySelector(".flash");
 
     v.addEventListener("error", function () { el.classList.add("novideo"); });
-    el._bar = bar; el._video = v;
+    el._bar = bar; el._video = v; el._fullBar = !!r.fullBar;
 
     // likes: getal telt 1 op bij een like (alleen bij gewone getallen zoals 4 of 2.285, niet bij 48,2K)
     var likeSpan = heartBtn.querySelector("span"), likeBase = likeSpan ? likeSpan.textContent : "";
@@ -400,6 +400,7 @@
         sec._lastT = t;
         var x = sec._elapsed / d, end = window.PROGRESS_END || 0.5, f;
         f = x <= 1 ? end * x : end + (0.95 - end) * (1 - Math.exp(-(x - 1) * 1.5));
+        if (sec._fullBar) f = Math.min(1, t / Math.max(0.1, d - 0.05));   // balk loopt gelijk met de video en is vol op het einde
         sec._bar.style.width = (f * 100) + "%";
       }
       // vastgelopen? opnieuw proberen
