@@ -19,16 +19,30 @@
       feed.scrollTo({ top: i * feed.clientHeight, behavior: "smooth" });
     }
     window.step = function (d) {
-      if (busy) return;
+      if (busy) return false;
       busy = true; go(index() + d);
-      setTimeout(function () { busy = false; }, 450);
+      setTimeout(function () { busy = false; }, 380);
+      return true;
     };
-    // één beweging met scrollwiel of touchpad = één reel
+    // één beweging met scrollwiel of touchpad = één reel.
+    // Touchpad: kleine stapjes optellen tot het genoeg is, daarna de uitbollende "momentum"-events
+    // negeren tot de beweging stopt of er duidelijk een nieuwe veeg begint.
+    var acc = 0, accT = 0, locked = false, lockT = 0, lastAbs = 0, idle = null;
     window.wheelStep = function (e) {
       if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-      var now = Date.now(), fresh = now - last > 180;
-      last = now;
-      if (fresh && Math.abs(e.deltaY) > 3) window.step(e.deltaY > 0 ? 1 : -1);
+      var now = Date.now(), dy = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 800 : 1), ab = Math.abs(dy);
+      clearTimeout(idle);
+      idle = setTimeout(function () { locked = false; acc = 0; lastAbs = 0; }, 160);
+      if (locked) {
+        // nieuwe veeg terwijl de vorige nog uitbolt: delta wordt plots weer groter
+        if (now - lockT > 280 && ab > lastAbs * 1.6 + 4) { locked = false; acc = 0; }
+        else { lastAbs = ab; return; }
+      }
+      if (now - accT > 200) acc = 0;
+      accT = now; acc += dy; lastAbs = ab;
+      if (Math.abs(acc) >= 28 && window.step(acc > 0 ? 1 : -1)) {
+        locked = true; lockT = now; acc = 0;
+      }
     };
     feed.addEventListener("wheel", function (e) {
       if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
