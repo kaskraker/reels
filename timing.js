@@ -2,7 +2,7 @@
 // 0 = de hele video. De laatste pagina (HIRE ME) blijft altijd staan.
 window.TIMING = {
   "monke.mp4":       7,   // eerste 7 s
-  "kamelen.mp4":     4,   // eerste 4 s
+  "kamelen.mp4":     6,   // eerste 6 s
   "toet.mp4":        0,   // volledig
   "reclame.jpg":     5,   // 5 s
   "reel1.mp4":       0,   // volledig
