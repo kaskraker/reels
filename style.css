@@ -289,3 +289,13 @@ body.cbar-on .top,body.cbar-on .nav{opacity:0}
 .starttxt{color:#fff;font-size:19px;font-weight:700;margin-top:10px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
 .startsub{color:rgba(255,255,255,.8);font-size:14px}
 @keyframes startpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+
+/* eindslide: knoppen reageren op de muis */
+@media (hover:hover){
+  .eline{transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s}
+  .eline .echev{transition:transform .18s ease}
+  .eline:hover{transform:scale(1.06);box-shadow:0 0 0 1.5px rgba(255,255,255,.45) inset,5px 5px 0 #d4ff3a}
+  .eline.of:hover{box-shadow:0 0 0 1.5px rgba(255,255,255,.45) inset,5px 5px 0 #ff4fa3}
+  .eline:hover .echev{transform:translateX(3px)}
+  .eline:active{transform:scale(1.02) translate(2px,2px)}
+}
