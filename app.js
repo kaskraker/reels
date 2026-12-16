@@ -95,8 +95,70 @@
       '<div class="progress"><i></i></div>');
     if (r.image) el.classList.add("ad");
     feed.appendChild(el);
+    if (r.tags) addTags(el, r);
     setup(el, r);
   });
+
+  // producttags op een reclamebeeld: tik = paneel onderaan, zoals in de echte app
+  function addTags(el, r) {
+    var W = r.imageSize[0], H = r.imageSize[1];
+    var spots = r.tags.map(function (t) {
+      var b = document.createElement("button");
+      b.className = "ptag"; b.setAttribute("aria-label", t.name);
+      b.addEventListener("click", function (e) { e.stopPropagation(); openSheet(r, t); });
+      el.appendChild(b);
+      return b;
+    });
+    function place() {
+      // zelfde uitsnede als object-fit: cover
+      var w = el.clientWidth, h = el.clientHeight, s = Math.max(w / W, h / H), ox = (w - W * s) / 2, oy = (h - H * s) / 2;
+      spots.forEach(function (b, i) {
+        var q = r.tags[i].box;   // [links, boven, rechts, onder] in pixels van de afbeelding
+        b.style.left = (ox + q[0] * s - 6) + "px"; b.style.top = (oy + q[1] * s - 8) + "px";
+        b.style.width = ((q[2] - q[0]) * s + 12) + "px"; b.style.height = ((q[3] - q[1]) * s + 16) + "px";
+      });
+    }
+    if (window.ResizeObserver) new ResizeObserver(place).observe(el); else setTimeout(place, 0);
+  }
+
+  var sheet = null;
+  function closeSheet() {
+    if (!sheet) return;
+    var s = sheet; sheet = null;
+    s.classList.remove("open");
+    setTimeout(function () { s.remove(); }, 300);
+  }
+  function openSheet(r, t) {
+    closeSheet();
+    var k = 84 / 560;   // uitsnede van 560 px rond het shirt
+    sheet = document.createElement("div");
+    sheet.className = "sheet";
+    sheet.innerHTML =
+      '<div class="panel">' +
+        '<i class="grip"></i>' +
+        '<div class="prod">' +
+          '<div class="thumb" style="background-image:url(\'videos/' + esc(r.thumbImage || r.image) + '?v=' + (window.VIDEO_VERSION || 1) + '\');background-size:' +
+            (r.imageSize[0] * k) + 'px;background-position:' + (-(t.center[0] - 280) * k) + 'px ' + (-(t.center[1] - 280) * k) + 'px"></div>' +
+          '<div><div class="pname">' + esc(t.product) + '</div><div class="price">' + esc(t.price) + '</div><div class="shop">' + esc(r.user) + '</div></div>' +
+        '</div>' +
+        '<div class="sizes"><span>S</span><span>M</span><span class="on">L</span><span>XL</span></div>' +
+        '<button class="buy" style="background:' + esc(r.ctaColor) + '">Bekijk op website</button>' +
+      '</div>';
+    sheet.addEventListener("click", function (e) {
+      if (e.target === sheet || e.target.closest(".grip")) closeSheet();
+      var s = e.target.closest(".sizes span");
+      if (s) Array.prototype.forEach.call(sheet.querySelectorAll(".sizes span"), function (x) { x.classList.toggle("on", x === s); });
+    });
+    var startY = null;
+    sheet.addEventListener("pointerdown", function (e) { startY = e.clientY; });
+    sheet.addEventListener("pointerup", function (e) { if (startY !== null && e.clientY - startY > 60) closeSheet(); startY = null; });
+    sheet.addEventListener("touchmove", function (e) { e.preventDefault(); }, { passive: false });
+    sheet.addEventListener("touchend", function (e) { if (startY !== null && e.changedTouches[0].clientY - startY > 60) closeSheet(); });
+    document.body.appendChild(sheet);
+    void sheet.offsetWidth;
+    sheet.classList.add("open");
+  }
+  feed.addEventListener("scroll", closeSheet, { passive: true });
 
   function buildSuggest(r) {
     var el = document.createElement("section");
@@ -157,7 +219,7 @@
     // tik = geluid aan/uit · dubbel tik = like · vasthouden = pauze
     var downT = 0, downX = 0, downY = 0, hold = null, held = false, lastTap = 0, tapTimer = null;
     el.addEventListener("pointerdown", function (e) {
-      if (e.target.closest(".actions,.follow,.nav,.top")) return;
+      if (e.target.closest(".actions,.follow,.nav,.top,.ptag")) return;
       downT = Date.now(); downX = e.clientX; downY = e.clientY; held = false;
       hold = setTimeout(function () { held = true; el._held = true; v.pause(); }, 350);
     });

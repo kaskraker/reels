@@ -13,7 +13,7 @@
 //  audioThumb: (optioneel) afbeelding voor het vierkantje rechtsonder (anders de avatar)
 // ============================================================
 // verhoog dit getal als je een video vervangt door een nieuwe met dezelfde naam
-window.VIDEO_VERSION = 14;
+window.VIDEO_VERSION = 15;
 
 window.ME = "";        // jouw profielfoto rechtsonder, bv. "ik.jpg" in de map videos
 window.FRIENDS = ["pf_lukas.jpg", "pf_willem.jpg", "pf_jade.jpg"];  // fotootjes naast "Vrienden"
@@ -52,7 +52,13 @@ window.REELS = [
   { src: "reel5.mp4", user: "bram.official",   follow: true,  verified: true,  caption: "Wie herkent dit? 😂 #relatable",         likes: "101K",  comments: "2.874", reposts: "1.022", shares: "14,2K", followedBy: "vincentvoeten", others: "8.120",      sponsored: false },
   // ---- reclame met een afbeelding (staat tussen reel 5 en reel 6) ----
   // image: afbeelding in "videos" (9:16, bv. 1080x1920) · cta: tekst op de knop · ctaColor: kleur van de knop
-  { image: "reclame.jpg", user: "stoutesanta", avatar: "stoutesanta.jpg", ring: true, verified: true, follow: true,
+  { image: "reclame.jpg", imageSize: [1530, 2720], thumbImage: "shirts.jpg",
+    tags: [
+      { name: "rode mehdi",           product: "Kerstshirt \u201CRode Mehdi\u201D",           price: "\u20AC 24,95", box: [189, 1640, 491, 1720],  center: [260, 1550] },
+      { name: "jean-claude betlegem", product: "Kerstshirt \u201CJean-Claude Betlegem\u201D", price: "\u20AC 24,95", box: [455, 1785, 985, 1865],  center: [670, 1550] },
+      { name: "benito ramadan",       product: "Kerstshirt \u201CBenito Ramadan\u201D",       price: "\u20AC 24,95", box: [922, 1405, 1318, 1485], center: [1140, 1550] }
+    ],
+    user: "stoutesanta", avatar: "stoutesanta.jpg", ring: true, verified: true, follow: true,
     caption: "Het foutste kerstcadeau van het jaar 🎅 Ontwerp je eigen shirt", cta: "Shoppen", ctaColor: "#c62f2f", sponsored: true,
     likes: "", comments: "", reposts: "", shares: "" },
   { src: "reel6.mp4", user: "sofie.verhaegen", follow: true,  caption: "Nog een toertje? 🏁",                    likes: "27,8K", comments: "496",   reposts: "",    shares: "3.095", followedBy: "lukas.lelie",   others: "58",    sponsored: false },
