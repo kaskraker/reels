@@ -385,6 +385,8 @@
     });
   }
   ["touchend", "click", "pointerup", "keydown"].forEach(function (t) { document.addEventListener(t, unlock, true); });
+  // vanuit de tafelpagina (spatie/klik buiten de gsm): geluid aanzetten
+  window.unlockSound = function () { unlock({ type: "keydown" }); skipTap = false; };
   feed.addEventListener("scroll", function () { if (autoMuted) setTimeout(function () { unlock({ type: "scroll" }); }, 0); }, { passive: true });
 
   // voortgangsbalk elke frame bijwerken (vloeiend zoals in de echte app)
