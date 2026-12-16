@@ -73,6 +73,7 @@
       '</div>' +
       '<div class="meta">' +
         (r.cta ? '<div class="cta" style="background:' + esc(r.ctaColor || "#d94848") + '"><span>' + esc(r.cta) + '</span>' + ICON.ext + '</div>' : '') +
+        (r.reposter ? '<div class="reposter" style="' + pic(r.reposter, i) + '"><i>' + ICON.repost + '</i></div>' : '') +
         '<div class="who"><div class="avatar' + (r.ring ? ' ring' : '') + (r.duoAvatar ? ' duo' : '') + '" style="' + pic(r.duoAvatar || r.avatar, i) + '"></div>' +
           '<div class="whocol"><div class="wholine"><span class="name">' + esc(r.user) + (r.collab ? ' <em>en</em> ' + esc(r.collab) : '') + '</span>' + (r.verified ? BADGE : '') +
           (r.follow ? '<button class="follow">Volgen</button>' : '') + '</div>' +

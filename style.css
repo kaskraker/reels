@@ -190,3 +190,8 @@ body.cbar-on .top,body.cbar-on .nav{opacity:0}
 .avatar.duo{width:36.7px;height:36.3px;border-radius:0;background-size:100% 100%}
 .reel.cbar .whocol{margin-left:6px}
 .reel.cbar .athumb{right:15.5px;bottom:104px;width:30px;height:30px;border:0;border-radius:8.5px}
+
+/* groot profielfotootje met paars repost-bolletje boven de naam */
+.reposter{position:relative;width:43px;height:43px;border-radius:50%;background-size:cover;background-position:center;margin:0 0 14px 2px}
+.reposter i{position:absolute;right:-7px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#8a4dff,#6a3df0);display:flex;align-items:center;justify-content:center}
+.reposter i svg{width:13px;height:13px;stroke-width:2.6}
