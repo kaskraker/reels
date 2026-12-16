@@ -339,3 +339,6 @@ body.prof-on .nav{z-index:22;opacity:1}
 }
 .prof .pgrid button{position:relative;overflow:hidden}
 .pgrid button>svg{position:absolute;right:6px;top:6px;width:18px;height:18px;filter:drop-shadow(0 0 3px rgba(0,0,0,.5))}
+/* draaiend wieltje terwijl een reel nog laadt */
+.reel.loading::before{content:"";position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;z-index:4;pointer-events:none;animation:rspin .8s linear infinite}
+@keyframes rspin{to{transform:rotate(360deg)}}

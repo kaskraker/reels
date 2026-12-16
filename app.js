@@ -135,7 +135,7 @@
       (r.image
         ? '<img class="media" alt="" src="videos/' + esc(r.image) + '?v=' + (window.VIDEO_VERSION || 1) + '">'
         : '<video playsinline webkit-playsinline loop preload="auto" data-src="videos/' + esc(r.src) + '"></video>') +
-      '<div class="ph">Zet&nbsp;<b>' + esc(r.image || r.src) + '</b>&nbsp;in de map \u201cvideos\u201d</div>' +
+      '<div class="ph">Deze video kon niet laden. Herlaad de pagina om het opnieuw te proberen.</div>' +
       '<div class="bigheart">' + ICON.heart.replace('fill="none" stroke="#fff"', 'fill="#ff3040" stroke="#ff3040"') + '</div>' +
       '<div class="flash"></div>' +
       '<div class="actions">' +
@@ -280,7 +280,12 @@
     var big = el.querySelector(".bigheart");
     var flash = el.querySelector(".flash");
 
-    v.addEventListener("error", function () { el.classList.add("novideo"); });
+    var tries = 0;
+    v.addEventListener("error", function () {
+      if (tries++ < 3 && v.getAttribute("data-src")) {
+        setTimeout(function () { v.removeAttribute("src"); stream(v); if (el._active) el._play(); }, 900 * tries);
+      } else el.classList.add("novideo");
+    });
     el._bar = bar; el._video = v; el._fullBar = !!r.fullBar;
 
     // likes: getal telt 1 op bij een like (alleen bij gewone getallen zoals 4 of 2.285, niet bij 48,2K)
@@ -349,12 +354,16 @@
       if (p && p.catch) p.catch(function () { el._rolling = false; });
     };
     el._play = function () {
-      if (!v.getAttribute("src")) return;
+      if (!v.getAttribute("src")) {
+        if (!v.getAttribute("data-src") || v === first) return;
+        stream(v);                                  // nog niet ingeladen: deze krijgt voorrang
+      }
       el._rolling = false;
       v.muted = muted;
       var p = v.play();
       if (p && p.catch) p.catch(function () {
         // autoplay met geluid geweigerd -> stil starten
+        if (!el._active) return;
         if (!muted) { muted = true; autoMuted = true; showStart(); }
         v.muted = true;
         v.play().catch(function () { needsKick = true; });
@@ -375,23 +384,58 @@
 
   // alle video's vooraf volledig inladen (eerst de eerste, dan de rest op volgorde)
   var VV = window.VIDEO_VERSION || 1;
+  function vurl(v) { return v.getAttribute("data-src") + "?v=" + VV; }
+  // rechtstreeks afspelen terwijl hij nog binnenkomt (geen wachttijd tot het hele bestand er is)
+  function stream(v) {
+    if (v.getAttribute("src")) return;
+    v.preload = "auto";
+    v.src = vurl(v) + "#t=0.001";
+  }
+  function fromCache(v) {
+    if (!window.caches) return Promise.resolve(null);
+    return caches.match(vurl(v)).then(function (r) { return r ? r.blob() : null; }).catch(function () { return null; });
+  }
+  function useBlob(v, b) {
+    if (v.getAttribute("src")) return;              // speelt intussen al rechtstreeks
+    v.src = URL.createObjectURL(b) + "#t=0.001";    // eerste beeld meteen tonen
+    v.load();
+    if (blessed) { blessed = false; }
+    var sec = v.closest(".reel");
+    if (sec && sec._active) sec._play();
+  }
   function loadOne(v) {
-    var url = v.getAttribute("data-src") + "?v=" + VV;
-    return fetch(url).then(function (res) {
+    if (v.getAttribute("src")) return Promise.resolve();
+    return fetch(vurl(v)).then(function (res) {
       if (!res.ok) throw new Error(res.status);
       return res.blob();
-    }).then(function (b) {
-      v.src = URL.createObjectURL(b) + "#t=0.001";   // eerste beeld meteen tonen
-      v.load();
-      if (blessed) { blessed = false; }
-      var sec = v.closest(".reel");
-      if (sec && sec._active) sec._play();
-    }).catch(function () {
-      var sec = v.closest(".reel"); if (sec) sec.classList.add("novideo");
+    }).then(function (b) { useBlob(v, b); }).catch(function () { stream(v); });
+  }
+  // wachten tot een rechtstreeks spelende video genoeg binnen heeft, dan pas de rest ophalen
+  function buffered(v) {
+    return new Promise(function (ok) {
+      var n = 0, t = setInterval(function () {
+        var b = v.buffered, d = v.duration, e = b && b.length ? b.end(b.length - 1) : 0;
+        if (v.error || (d && e >= Math.min(d - 0.5, v.currentTime + 12)) || ++n > 40) { clearInterval(t); ok(); }
+      }, 250);
     });
   }
   var vids = Array.prototype.slice.call(document.querySelectorAll("video[data-src]"));
-  vids.reduce(function (p, v) { return p.then(function () { return loadOne(v); }); }, Promise.resolve());
+  var first = vids[0];
+  if (first) {
+    fromCache(first).then(function (b) {
+      if (b) { useBlob(first, b); return; }
+      stream(first);
+      var sec = first.closest(".reel"); if (sec && sec._active) sec._play();
+      return buffered(first);
+    }).then(function () {
+      return vids.slice(1).reduce(function (p, v) { return p.then(function () { return loadOne(v); }); }, Promise.resolve());
+    }).then(function () {
+      // alles wat rechtstreeks speelde alsnog bewaren, dan opent de app de volgende keer meteen
+      if (navigator.serviceWorker && navigator.serviceWorker.controller) vids.reduce(function (p, v) {
+        return p.then(function () { return /^blob:/.test(v.src) ? null : fetch(vurl(v)).then(function (r) { return r.blob(); }).catch(function () {}); });
+      }, Promise.resolve());
+    });
+  }
 
   // cache zodat een volgende keer openen meteen uit het toestel laadt
   if ("serviceWorker" in navigator && location.protocol === "https:") {
@@ -471,6 +515,7 @@
       '<svg viewBox="0 0 24 24" fill="#111"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>' +
       '<div class="starttxt">Tik om te starten</div><div class="startsub">🔊 met geluid</div>';
     document.body.appendChild(startEl);
+    hideSplash();
     startEl.addEventListener("click", function (e) {
       e.stopPropagation();
       unlock({ type: "click" }); skipTap = false;
@@ -489,11 +534,23 @@
   window.unlockSound = function () { unlock({ type: "keydown" }); skipTap = false; hideStart(true); };
   feed.addEventListener("scroll", function () { if (autoMuted) setTimeout(function () { unlock({ type: "scroll" }); }, 0); }, { passive: true });
 
+  // laadscherm (staat al in index.html) weghalen zodra er iets te zien of te tikken valt
+  function hideSplash() {
+    var s = document.getElementById("splash"); if (!s) return;
+    s.id = ""; s.classList.add("gone"); setTimeout(function () { s.remove(); }, 350);
+  }
+  if (first) ["playing", "loadeddata"].forEach(function (n) { first.addEventListener(n, hideSplash); });
+  setTimeout(function () { if (document.getElementById("splash")) { hideSplash(); if (first && first.paused) showStart(); } }, 6000);
+
   // voortgangsbalk elke frame bijwerken (vloeiend zoals in de echte app)
   (function tick() {
     Array.prototype.forEach.call(document.querySelectorAll(".reel"), function (sec) {
       if (!sec._active || !sec._video || !sec._bar) { sec._elapsed = 0; sec._lastT = null; return; }
       var v = sec._video;
+      // draaiend wieltje als de video nog moet laden
+      var wait = !!v.getAttribute("data-src") && v.readyState < 3 && !sec.classList.contains("novideo") && !startEl;
+      if (!wait) sec._waitT = 0; else if (!sec._waitT) sec._waitT = Date.now();
+      sec.classList.toggle("loading", wait && Date.now() - sec._waitT > 250);
       if (v.duration) {
         // voortgang: het einde van de video staat op PROGRESS_END (bv. de helft), zodat de balk nooit vol raakt
         var t = v.currentTime, d = v.duration;
