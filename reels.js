@@ -17,6 +17,9 @@
 // verhoog dit getal als je een video vervangt door een nieuwe met dezelfde naam
 window.VIDEO_VERSION = 20;
 
+// waar het einde van een video op de voortgangsbalk valt (0.5 = halverwege); de balk raakt nooit helemaal vol
+window.PROGRESS_END = 0.5;
+
 window.ME = "";        // jouw profielfoto rechtsonder, bv. "ik.jpg" in de map videos
 window.FRIENDS = ["pf_lukas.jpg", "pf_willem.jpg", "pf_jade.jpg"];  // fotootjes naast "Vrienden"
 

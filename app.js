@@ -382,9 +382,18 @@
   // voortgangsbalk elke frame bijwerken (vloeiend zoals in de echte app)
   (function tick() {
     Array.prototype.forEach.call(document.querySelectorAll(".reel"), function (sec) {
-      if (!sec._active || !sec._video || !sec._bar) return;
+      if (!sec._active || !sec._video || !sec._bar) { sec._elapsed = 0; sec._lastT = null; return; }
       var v = sec._video;
-      if (v.duration) sec._bar.style.width = (v.currentTime / v.duration * 100) + "%";
+      if (v.duration) {
+        // voortgang: het einde van de video staat op PROGRESS_END (bv. de helft), zodat de balk nooit vol raakt
+        var t = v.currentTime, d = v.duration;
+        if (sec._lastT == null || sec._elapsed == null) { sec._elapsed = t; }
+        else { var dt = t - sec._lastT; if (dt < -d / 2) dt += d; if (dt > 0 && dt < 1) sec._elapsed += dt; }
+        sec._lastT = t;
+        var x = sec._elapsed / d, end = window.PROGRESS_END || 0.5, f;
+        f = x <= 1 ? end * x : end + (0.95 - end) * (1 - Math.exp(-(x - 1) * 1.5));
+        sec._bar.style.width = (f * 100) + "%";
+      }
       // vastgelopen? opnieuw proberen
       if (v.paused && !sec._held && v.readyState >= 2 && !document.hidden) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
     });
