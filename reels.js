@@ -21,13 +21,13 @@ window.VIDEO_VERSION = 24;
 window.PROGRESS_END = 0.5;
 
 window.ME = "kasper.jpg";        // jouw profielfoto rechtsonder, bv. "ik.jpg" in de map videos
-window.FRIENDS = ["pf_lukas.jpg", "pf_willem.jpg", "pf_jade.jpg"];  // fotootjes naast "Vrienden"
+window.FRIENDS = ["pf_lukas.jpg", "pf_willem.jpg", "pf_jade_mintjens.jpg"];  // fotootjes naast "Vrienden"
 
 // profielfoto's die automatisch gebruikt worden bij "Gevolgd door <naam>"
 window.KNOWN_AVATARS = {
   "lukas.lelie": "pf_lukas.jpg",
   "willem.leyssens": "pf_willem.jpg",
-  "jade.mintjens": "pf_jade.jpg",
+  "jade.mintjens": "pf_jade_mintjens.jpg",
   "kasperdumoulin": "kasper.jpg",
   "birgit.aertgeerts": "pf_birgit.jpg",
   "vincentvoeten": "pf_vincent.jpg",
@@ -60,7 +60,7 @@ window.REELS = [
     people: [
       { user: "lukas.lelie",     name: "Lukas Lelie",     avatar: "pf_lukas.jpg",      sub: "Gevolgd door jonasvdb + 12" },
       { user: "willem.leyssens", name: "Willem Leyssens", avatar: "pf_willem.jpg",     sub: "Gevolgd door tom.devos + 4" },
-      { user: "jade.mintjens",   name: "Jade Mintjens",            avatar: "pf_jade.jpg",       sub: "Voorgesteld voor jou" },
+      { user: "jade.mintjens",   name: "Jade Mintjens",            avatar: "pf_jade_mintjens.jpg",       sub: "Voorgesteld voor jou" },
       { user: "ella.leyers",       name: "Ella Leyers",       avatar: "pf_ella.jpg",    sub: "Gevolgd door jade.mintjens + 31" },
       { user: "vincentvoeten",     name: "Vincent Voeten",    avatar: "pf_vincent.jpg", sub: "Gevolgd door lukas.lelie + 7" },
       { user: "birgit.aertgeerts", name: "Birgit Aertgeerts", avatar: "pf_birgit.jpg",  sub: "Voorgesteld voor jou" },

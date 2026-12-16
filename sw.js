@@ -1,5 +1,5 @@
 // bewaart video's en foto's op het toestel zodat ze meteen laden
-var CACHE = "reels-media-v1";
+var CACHE = "reels-media-v2";
 self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (e) { e.waitUntil(self.clients.claim()); });
 self.addEventListener("fetch", function (e) {
