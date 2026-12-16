@@ -55,8 +55,9 @@ window.REELS = [
       { user: "birgit.aertgeerts", name: "Birgit Aertgeerts", avatar: "pf_birgit.jpg",  sub: "Voorgesteld voor jou" },
       { user: "bert.janssens",     name: "Bert Janssens",     avatar: "pf_bert.jpg",    sub: "Gevolgd door willem.leyssens + 2" }
     ] },
-  { src: "reel5.mp4", user: "bram.official",   follow: true,  verified: true,  caption: "Wie herkent dit? 😂 #relatable",         likes: "101K",  comments: "2.874", reposts: "1.022", shares: "14,2K", followedBy: "vincentvoeten", others: "8.120",      sponsored: false },
-  // ---- reclame met een afbeelding (staat tussen reel 5 en reel 6) ----
+  { src: "redenen.mp4", user: "kasperdumoulin", avatar: "kasper.jpg", verified: false, follow: true,
+    caption: "5 redenen waarom De Ideale Wereld mij moet aannemen", likes: "128K", comments: "4.302", reposts: "2.918", shares: "31,4K", followedBy: "", sponsored: false },
+  // ---- reclame met een afbeelding  ----
   // image: afbeelding in "videos" (9:16, bv. 1080x1920) · cta: tekst op de knop · ctaColor: kleur van de knop
   { image: "reclame.jpg", imageSize: [1530, 2720], thumbImage: "shirts.jpg",
     tags: [
@@ -66,7 +67,5 @@ window.REELS = [
     ],
     user: "stoutesanta", avatar: "stoutesanta.jpg", ring: true, verified: true, follow: true,
     caption: "Het foutste kerstcadeau van het jaar 🎅 Ontwerp je eigen shirt", cta: "Shoppen", ctaColor: "#c62f2f", sponsored: true,
-    likes: "", comments: "", reposts: "", shares: "" },
-  { src: "reel6.mp4", user: "sofie.verhaegen", follow: true,  caption: "Nog een toertje? 🏁",                    likes: "27,8K", comments: "496",   reposts: "",    shares: "3.095", followedBy: "lukas.lelie",   others: "58",    sponsored: false },
-  { src: "reel7.mp4", user: "kasper.dm",       follow: false, caption: "Vroem vroem 🏎️",                         likes: "9.341", comments: "187",   reposts: "",    shares: "402",   followedBy: "bert.janssens", others: "77",      sponsored: false }
+    likes: "", comments: "", reposts: "", shares: "" }
 ];
