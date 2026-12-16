@@ -66,7 +66,7 @@ window.REELS = [
       { user: "birgit.aertgeerts", name: "Birgit Aertgeerts", avatar: "pf_birgit.jpg",  sub: "Voorgesteld voor jou" },
       { user: "bert.janssens",     name: "Bert Janssens",     avatar: "pf_bert.jpg",    sub: "Gevolgd door willem.leyssens + 2" }
     ] },
-  { src: "redenen.mp4", fullBar: true, user: "kasperdumoulin", avatar: "kasper.jpg", verified: false, follow: true,
+  { src: "redenen2.mp4", audioThumb: "fama.jpg", music: "MVRLLIN · MONTAGEM FAMA", fullBar: true, user: "kasperdumoulin", avatar: "kasper.jpg", verified: false, follow: true,
     caption: "5 redenen waarom De Ideale Wereld mij moet aannemen", likes: "128K", comments: "4.302", reposts: "2.918", shares: "31,4K", followedBy: "", sponsored: false },
   // ---- eindslide ----
   { type: "end", title: "HIRE ME", photo: "hireme_bg.jpg", tape: "OPEN TO WORK", sticker: "NU BESCHIKBAAR ✦ DIRECT INZETBAAR ✦ ",
