@@ -53,7 +53,7 @@
     <i class="btn" style="left:-8px;top:308px;height:64px"></i>
     <i class="btn" style="right:-8px;top:265px;height:100px"></i>
     <div class="screen">
-      <iframe id="app" src="index.html" allow="autoplay" title="Reels"></iframe>
+      <iframe id="app" allow="autoplay" title="Reels"></iframe>
       <div class="status"><b id="clock"></b>
         <svg width="78" height="14" viewBox="0 0 78 14" fill="#fff"><rect x="0" y="9" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M25 4.5a11 11 0 0 1 15 0l-2 2a8 8 0 0 0-11 0zM28.5 8a6 6 0 0 1 8 0l-4 4.5z"/><rect x="48" y="1" width="24" height="12" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".5"/><rect x="50" y="3" width="17" height="8" rx="2"/><rect x="74" y="5" width="2" height="4" rx="1" fill-opacity=".5"/></svg>
       </div>
@@ -67,6 +67,8 @@
   <div id="help">Spatie = hand scrolt naar volgende reel · → = hand veegt kaartjes opzij (Voorgesteld voor jou) · ← = kaartjes terug · ↑ = vorige · ↓ = volgende zonder hand · H = deze uitleg en muis verbergen</div>
 </div>
 <script>
+  // altijd de nieuwste versie van de app laden (geen oude kopie uit de cache)
+  document.getElementById("app").src = "index.html?t=" + Date.now();
 (function () {
   // ===== instellingen =====
   var ROT = -5;            // draaiing van de gsm op tafel (graden)
