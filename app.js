@@ -65,8 +65,10 @@
     el.className = "reel endslide";
     if (r.photo) el.style.backgroundImage = "url('videos/" + r.photo + "')";
     var lines = (r.lines || []).map(function (l) {
-      var inner = '<i>' + (EICON[l.icon] || "") + '</i><span>' + esc(l.text) + (l.note ? ' <em>' + esc(l.note) + '</em>' : '') + '</span>';
+      var inner = '<i>' + (EICON[l.icon] || "") + '</i><span>' + esc(l.text) + (l.note ? ' <em>' + esc(l.note) + '</em>' : '') + '</span>' +
+        '<b class="echev"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></b>';
       var cls = l.icon === "lock" ? "eline of" : "eline";
+      if (l.page) return '<div role="button" class="' + cls + '" data-page="' + esc(l.page) + '">' + inner + '</div>';
       return l.href ? '<a class="' + cls + '" href="' + esc(l.href) + '" target="_blank" rel="noopener">' + inner + '</a>' : '<div class="' + cls + '">' + inner + '</div>';
     }).join("");
     var tape = new Array(9).join('<b>' + esc(r.tape || "OPEN TO WORK") + '</b><s>✦</s>');
@@ -77,7 +79,49 @@
       '<div class="etape"><div>' + tape + tape + '</div></div>' +
       '<div class="ebox"><div class="elines">' + lines + '</div></div>';
     Array.prototype.forEach.call(el.querySelectorAll("a"), function (x) { x.addEventListener("click", function (e) { e.stopPropagation(); }); });
+    Array.prototype.forEach.call(el.querySelectorAll("[data-page]"), function (x) {
+      x.addEventListener("click", function (e) { e.stopPropagation(); openSokken(r); });
+    });
     return el;
+  }
+
+  // grappige "OnlySokken"-pagina (parodie, geen echte site)
+  function openSokken(r) {
+    var posts = [
+      ["Linkersok, licht vochtig", "#ffb3d1,#c77dff"], ["Rechtersok na de halve marathon", "#ffd166,#ef476f"],
+      ["Sok met gat (limited edition)", "#06d6a0,#118ab2"], ["Kerstsok 🎄 nog nooit gewassen", "#e63946,#2a9d8f"],
+      ["Tennissok, ASMR-versie", "#f4a261,#e76f51"], ["Sok die ik kwijt ben 👀", "#8338ec,#3a86ff"]
+    ].map(function (p) {
+      return '<div class="okpost" style="background:linear-gradient(135deg,' + p[1] + ')"><span class="oksock">🧦</span>' +
+        '<div class="oklock"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></div>' +
+        '<div class="okcap">' + esc(p[0]) + '</div></div>';
+    }).join("");
+    var ov = document.createElement("div");
+    ov.className = "okpage";
+    ov.innerHTML =
+      '<div class="oktop"><button class="okback" aria-label="Terug"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg></button>' +
+        '<div class="oklogo">only<b>sokken</b> 🧦</div><span></span></div>' +
+      '<div class="okscroll">' +
+        '<div class="okbanner"><span>🧦</span><span>🧦</span><span>🧦</span><span>🧦</span><span>🧦</span></div>' +
+        '<div class="okprof"><div class="okav" style="' + pic(r.avatar || "hireme.jpg", 0) + '"></div>' +
+          '<div class="okname">Kasper <span class="okv">✓</span></div><div class="okhandle">@kaspers.sokken · enkel voeten</div>' +
+          '<div class="okstats"><b>6</b> sokken <i>·</i> <b>2</b> voeten <i>·</i> <b>0</b> fans</div>' +
+          '<p class="okbio">Exclusieve content van mijn sokken. Gedragen. Ongewassen. 100% authentiek. Geen gezichten, geen schoenen, geen spijt. 🧦</p></div>' +
+        '<div class="oksub"><div><b>ABONNEER</b><span>Eerste maand gratis bij elke goeie mop</span></div><button class="okbuy">€0,49 / maand</button></div>' +
+        '<div class="oktabs"><span class="on">6 posts</span><span>0 video\'s</span><span>1 geur</span></div>' +
+        '<div class="okgrid">' + posts + '</div>' +
+        '<p class="okfoot">Dit is een parodie. Er zijn geen sokken beschadigd tijdens het maken van deze pagina.</p>' +
+      '</div>';
+    document.body.appendChild(ov);
+    void ov.offsetWidth; ov.classList.add("open");
+    function close() { ov.classList.remove("open"); setTimeout(function () { ov.remove(); }, 300); }
+    ov.querySelector(".okback").addEventListener("click", close);
+    ov.querySelector(".okbuy").addEventListener("click", function () {
+      var m = document.createElement("div"); m.className = "okmodal";
+      m.innerHTML = '<div><div class="okm1">😬</div><b>Betaling geweigerd</b><p>Je bank vond dit "een rare uitgave voor een dinsdagavond". Probeer het opnieuw na het wassen.</p><button>Oké, sorry</button></div>';
+      ov.appendChild(m); m.querySelector("button").addEventListener("click", function () { m.remove(); });
+    });
+    ["touchmove", "wheel"].forEach(function (t) { ov.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
   }
 
   window.REELS.forEach(function (r, i) {

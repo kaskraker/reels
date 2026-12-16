@@ -227,11 +227,54 @@ body.cbar-on .top,body.cbar-on .nav{opacity:0}
 @keyframes etape{to{transform:translateX(-50%)}}
 .ebox{position:absolute;left:0;right:0;bottom:calc(var(--above-nav,80px) + 16px);z-index:3;display:flex;justify-content:center;padding:0 20px}
 .elines{display:flex;flex-direction:column;gap:6px;width:100%;max-width:340px}
-.eline{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 7px;border-radius:999px;background:rgba(17,17,17,.78);border:1.5px solid rgba(255,255,255,.16);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;text-decoration:none;font-size:13.5px;font-weight:600;text-align:left}
+.eline{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:6px 7px 6px 7px;border-radius:999px;background:#151515;border:2px solid #111;
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.22) inset,3px 3px 0 #d4ff3a;font-family:inherit;cursor:pointer;
+  color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;text-align:left;transition:transform .08s,box-shadow .08s}
+.eline:active{transform:translate(3px,3px);box-shadow:0 0 0 1.5px rgba(255,255,255,.22) inset,0 0 0 #d4ff3a}
+.eline span{flex:1}
+.echev{flex:none;width:24px;height:24px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;margin-left:auto}
+.echev svg{width:14px;height:14px}
+.eline.of{box-shadow:0 0 0 1.5px rgba(255,255,255,.22) inset,3px 3px 0 #ff4fa3}
 .eline i{flex:none;width:27px;height:27px;border-radius:50%;background:#d4ff3a;display:flex;align-items:center;justify-content:center}
 .eline i svg{width:17px;height:17px}
 .eline i svg [stroke="#fff"],.eline i svg[stroke="#fff"]{stroke:#111}
 .eline span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .eline em{display:block;font-style:normal;font-weight:400;font-size:11px;opacity:.65;line-height:1.2}
 .eline.of i{background:#ff4fa3}
+
+/* ===== OnlySokken (parodie) ===== */
+.okpage{position:fixed;inset:0;z-index:60;background:#fff7fb;color:#1a1020;transform:translateX(100%);transition:transform .3s cubic-bezier(.3,.8,.3,1);display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.okpage.open{transform:none}
+.oktop{display:flex;align-items:center;justify-content:space-between;padding:calc(var(--safe-t,0px) + 6px) 12px 8px;background:linear-gradient(90deg,#ff4fa3,#9b5cff);color:#fff}
+.okback{width:36px;height:36px;border:0;background:none;padding:6px}
+.okback svg{width:24px;height:24px}
+.oklogo{font-size:21px;font-weight:300;letter-spacing:-.5px}
+.oklogo b{font-weight:900}
+.oktop span{width:36px}
+.okscroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:30px}
+.okbanner{height:110px;background:repeating-linear-gradient(45deg,#ffd1e8 0 18px,#ffe9f4 18px 36px);display:flex;align-items:center;justify-content:space-around;font-size:34px}
+.okbanner span:nth-child(odd){transform:rotate(-18deg)}.okbanner span:nth-child(even){transform:rotate(15deg) scaleX(-1)}
+.okprof{padding:0 18px;margin-top:-44px}
+.okav{width:88px;height:88px;border-radius:50%;border:4px solid #fff;background-size:cover;background-position:center;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.okname{font-size:21px;font-weight:800;margin-top:8px}
+.okv{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#ff4fa3;color:#fff;font-size:12px;align-items:center;justify-content:center;vertical-align:2px}
+.okhandle{color:#8a7a90;font-size:14px;margin-top:1px}
+.okstats{margin-top:10px;font-size:14px;color:#5a4a60}.okstats b{color:#1a1020}.okstats i{font-style:normal;opacity:.4;margin:0 3px}
+.okbio{font-size:14.5px;line-height:1.4;margin:10px 0 0}
+.oksub{margin:16px 14px 0;padding:12px 12px 12px 16px;border-radius:16px;background:#1a1020;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.oksub b{display:block;font-size:15px;letter-spacing:1px}.oksub span{font-size:12px;opacity:.7}
+.okbuy{flex:none;border:0;border-radius:999px;padding:11px 16px;font-weight:800;font-size:14px;color:#1a1020;background:#d4ff3a;box-shadow:3px 3px 0 #ff4fa3}
+.okbuy:active{transform:translate(3px,3px);box-shadow:none}
+.oktabs{display:flex;gap:18px;padding:18px 18px 10px;font-size:14px;font-weight:700;color:#a898ae}
+.oktabs .on{color:#1a1020;border-bottom:2.5px solid #ff4fa3;padding-bottom:4px}
+.okgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px}
+.okpost{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.oksock{font-size:64px;filter:blur(9px);transform:rotate(-15deg)}
+.oklock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.oklock svg{width:34px;height:34px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+.okcap{position:absolute;left:8px;right:8px;bottom:8px;font-size:12px;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.45);line-height:1.2}
+.okfoot{font-size:11px;color:#a898ae;text-align:center;margin:18px 24px 0}
+.okmodal{position:absolute;inset:0;z-index:2;background:rgba(20,10,25,.55);display:flex;align-items:center;justify-content:center;padding:30px}
+.okmodal>div{background:#fff;border-radius:22px;padding:22px 20px 16px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.okm1{font-size:44px}.okmodal b{display:block;font-size:18px;margin:6px 0}.okmodal p{font-size:14px;color:#5a4a60;margin:0 0 14px;line-height:1.4}
+.okmodal button{border:0;border-radius:999px;padding:11px 22px;font-weight:800;background:#ff4fa3;color:#fff;font-size:14px}

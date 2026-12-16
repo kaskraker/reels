@@ -69,11 +69,11 @@ window.REELS = [
   { src: "redenen2.mp4", audioThumb: "fama.jpg", music: "MVRLLIN · MONTAGEM FAMA", fullBar: true, user: "kasperdumoulin", avatar: "kasper.jpg", verified: false, follow: true,
     caption: "5 redenen waarom De Ideale Wereld mij moet aannemen", likes: "128K", comments: "4.302", reposts: "2.918", shares: "31,4K", followedBy: "", sponsored: false },
   // ---- eindslide ----
-  { type: "end", title: "HIRE ME", photo: "hireme_bg.jpg", tape: "OPEN TO WORK", sticker: "NU BESCHIKBAAR ✦ DIRECT INZETBAAR ✦ ",
+  { type: "end", title: "HIRE ME", photo: "hireme_bg.jpg", avatar: "hireme.jpg", tape: "OPEN TO WORK", sticker: "NU BESCHIKBAAR ✦ DIRECT INZETBAAR ✦ ",
     lines: [
       { icon: "mail", text: "kasper.dumoulin.2003@gmail.com", href: "mailto:kasper.dumoulin.2003@gmail.com" },
       { icon: "tel",  text: "0496 10 50 20", href: "tel:+32496105020" },
       { icon: "in",   text: "linkedin.com/in/kasper-dumoulin", href: "https://www.linkedin.com/in/kasper-dumoulin/" },
-      { icon: "lock", text: "onlyfans.com/kaspers.sokken", note: "(enkel voeten)" }
+      { icon: "lock", text: "onlyfans.com/kaspers.sokken", note: "(enkel voeten)", page: "sokken" }
     ] }
 ];
