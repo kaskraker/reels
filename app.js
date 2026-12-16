@@ -209,7 +209,15 @@
     v.addEventListener("error", function () { el.classList.add("novideo"); });
     el._bar = bar; el._video = v;
 
+    // likes: getal telt 1 op bij een like (alleen bij gewone getallen zoals 4 of 2.285, niet bij 48,2K)
+    var likeSpan = heartBtn.querySelector("span"), likeBase = likeSpan ? likeSpan.textContent : "";
+    function likeText(on) {
+      if (!/^\d{1,3}(\.\d{3})*$/.test(likeBase)) return likeBase;
+      var n = parseInt(likeBase.replace(/\./g, ""), 10) + (on ? 1 : 0);
+      return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
     function setLike(on) {
+      if (likeSpan) likeSpan.textContent = likeText(on);
       heartBtn.classList.toggle("on", on);
       heartBtn.classList.remove("pop"); void heartBtn.offsetWidth; if (on) heartBtn.classList.add("pop");
     }

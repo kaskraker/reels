@@ -11,16 +11,16 @@
 //  sponsored:  true = "Gesponsord" rechts onderaan
 //  verified:   true = blauw vinkje naast de naam
 //  collab:     (optioneel) tweede account: "user en collab" · duoAvatar: dubbele profielfoto
-//  commentBar: true = scherm met pijltje terug en "Opmerking toevoegen..." i.p.v. kop en navigatiebalk
+//  commentBar: true  = scherm met pijltje terug en "Opmerking toevoegen..." i.p.v. kop en navigatiebalk
 //  audioThumb: (optioneel) afbeelding voor het vierkantje rechtsonder (anders de avatar)
 // ============================================================
 // verhoog dit getal als je een video vervangt door een nieuwe met dezelfde naam
-window.VIDEO_VERSION = 21;
+window.VIDEO_VERSION = 22;
 
 // waar het einde van een video op de voortgangsbalk valt (0.5 = halverwege); de balk raakt nooit helemaal vol
 window.PROGRESS_END = 0.5;
 
-window.ME = "";        // jouw profielfoto rechtsonder, bv. "ik.jpg" in de map videos
+window.ME = "kasper.jpg";        // jouw profielfoto rechtsonder, bv. "ik.jpg" in de map videos
 window.FRIENDS = ["pf_lukas.jpg", "pf_willem.jpg", "pf_jade.jpg"];  // fotootjes naast "Vrienden"
 
 // profielfoto's die automatisch gebruikt worden bij "Gevolgd door <naam>"
@@ -40,9 +40,9 @@ window.REELS = [
   { src: "kamelen.mp4", user: "sporza.be", avatar: "sporza_pf.jpg", audioThumb: "sporza_pf.jpg", verified: true, follow: false,
     music: "Originele audio · sporza.be", caption: "Spannende ontknoping in de woestijn 🐪 #kamelenrace", likes: "4.157", comments: "23", reposts: "26", shares: "1.440",
     likedBy: "lukas.lelie", likedOthers: "4.156", likedAvatars: ["lukas.lelie", "ella.leyers", "vincentvoeten"] },
-  { src: "monke.mp4", user: "monke", collab: "joren.desmedt", duoAvatar: "monke_duo.png", audioThumb: "monke_audio.png", follow: true, commentBar: true,
+  { src: "monke.mp4", user: "monke", collab: "joren.desmedt", duoAvatar: "monke_duo.png", audioThumb: "monke_audio.png", follow: true, commentBar: false,
     caption: "CONSCIOUS NEW YEAR’S EVE ✨ …", likes: "75", comments: "10", reposts: "2", shares: "1.184" },
-  { src: "toet.mp4", user: "humo.be", collab: "2 anderen", duoAvatar: "humo_duo.png", audioThumb: "humo_audio.png", reposter: "humo_pf.png", follow: true, commentBar: true,
+  { src: "toet.mp4", user: "humo.be", collab: "2 anderen", duoAvatar: "humo_duo.png", audioThumb: "humo_audio.png", reposter: "humo_pf.png", follow: true, commentBar: false,
     caption: "Teo is een echte spraakwaterval. Deze keer heeft hij Dina mee in de wagen", likes: "2.285", comments: "27", reposts: "17", shares: "80" },
   { src: "reel3.mp4", user: "jonasvdb",        follow: true,  caption: "Voorrang van rechts!! #verkeer",         likes: "45,1K", comments: "1.021", reposts: "312", shares: "6.310", followedBy: "ella.leyers",   others: "402",      sponsored: false },
   // ---- pagina "Voorgesteld voor jou" (staat tussen reel 3 en reel 4) ----
@@ -56,7 +56,7 @@ window.REELS = [
       { user: "birgit.aertgeerts", name: "Birgit Aertgeerts", avatar: "pf_birgit.jpg",  sub: "Voorgesteld voor jou" },
       { user: "bert.janssens",     name: "Bert Janssens",     avatar: "pf_bert.jpg",    sub: "Gevolgd door willem.leyssens + 2" }
     ] },
-  { src: "reel4.mp4", user: "marie.peeters",   follow: true,  caption: "Kalm blijven 🧘‍♀️",                        likes: "85",    comments: "1",     reposts: "",    shares: "6",     followedBy: "jade.mintjens",          others: "96",    sponsored: true  },
+  { src: "reel4.mp4", user: "marie.peeters",   follow: true,  caption: "Kalm blijven 🧘‍♀️",                        likes: "85",    comments: "1",     reposts: "",    shares: "6",     followedBy: "jade.mintjens",          others: "96",    sponsored: false  },
   { src: "reel5.mp4", user: "bram.official",   follow: true,  verified: true,  caption: "Wie herkent dit? 😂 #relatable",         likes: "101K",  comments: "2.874", reposts: "1.022", shares: "14,2K", followedBy: "vincentvoeten", others: "8.120",      sponsored: false },
   // ---- reclame met een afbeelding (staat tussen reel 5 en reel 6) ----
   // image: afbeelding in "videos" (9:16, bv. 1080x1920) · cta: tekst op de knop · ctaColor: kleur van de knop

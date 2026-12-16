@@ -195,3 +195,6 @@ body.cbar-on .top,body.cbar-on .nav{opacity:0}
 .reposter{position:relative;width:43px;height:43px;border-radius:50%;background-size:cover;background-position:center;margin:0 0 14px 2px}
 .reposter i{position:absolute;right:-7px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#8a4dff,#6a3df0);display:flex;align-items:center;justify-content:center}
 .reposter i svg{width:13px;height:13px;stroke-width:2.6}
+
+/* lange namen ("humo.be en 2 anderen") op één regel houden */
+.wholine .name{white-space:nowrap}
