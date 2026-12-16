@@ -52,7 +52,8 @@ window.REELS = [
     user: "stoutesanta", avatar: "stoutesanta.jpg", ring: true, verified: true, follow: true,
     caption: "Het foutste kerstcadeau van het jaar 🎅 Ontwerp je eigen shirt", cta: "Shoppen", ctaColor: "#c62f2f", sponsored: true,
     likes: "", comments: "", reposts: "", shares: "" },
-  { src: "reel1.mp4", fullBar: true, user: "kasperdumoulin", avatar: "kasper.jpg", verified: false, follow: true, caption: "", likes: "4", comments: "0", reposts: "", shares: "", followedBy: "", sponsored: false },
+  { src: "redenen2.mp4", audioThumb: "fama.jpg", music: "MVRLLIN · MONTAGEM FAMA", fullBar: true, user: "kasperdumoulin", avatar: "kasper.jpg", verified: false, follow: true,
+    caption: "5 redenen waarom De Ideale Wereld mij moet aannemen", likes: "128K", comments: "4.302", reposts: "2.918", shares: "31,4K", followedBy: "", sponsored: false },
   { src: "crazy_music.mp4", fullBar: true, user: "odwallatoro", avatar: "odwalla.jpg", ring: true, audioThumb: "odwalla_audio.jpg", follow: true,
     caption: "2026年6月11日（木 …", likes: "7.732", comments: "670", reposts: "462", shares: "16,3 d.",
     likedBy: "mayodrummer", likedOthers: "7.731", likedAvatars: ["mayo.png"] },
@@ -66,8 +67,7 @@ window.REELS = [
       { user: "birgit.aertgeerts", name: "Birgit Aertgeerts", avatar: "pf_birgit.jpg",  sub: "Voorgesteld voor jou" },
       { user: "bert.janssens",     name: "Bert Janssens",     avatar: "pf_bert.jpg",    sub: "Gevolgd door willem.leyssens + 2" }
     ] },
-  { src: "redenen2.mp4", audioThumb: "fama.jpg", music: "MVRLLIN · MONTAGEM FAMA", fullBar: true, user: "kasperdumoulin", avatar: "kasper.jpg", verified: false, follow: true,
-    caption: "5 redenen waarom De Ideale Wereld mij moet aannemen", likes: "128K", comments: "4.302", reposts: "2.918", shares: "31,4K", followedBy: "", sponsored: false },
+  { src: "reel1.mp4", fullBar: true, user: "kasperdumoulin", avatar: "kasper.jpg", verified: false, follow: true, caption: "", likes: "4", comments: "0", reposts: "", shares: "", followedBy: "", sponsored: false },
   // ---- eindslide ----
   { type: "end", title: "HIRE ME", photo: "hireme_bg.jpg", avatar: "hireme.jpg", tape: "OPEN TO WORK", sticker: "NU BESCHIKBAAR ✦ DIRECT INZETBAAR ✦ ",
     lines: [
