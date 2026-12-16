@@ -14,7 +14,11 @@
   /* zachte lichtval over de tafel */
   #stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;
     background:radial-gradient(ellipse 75% 70% at 45% 40%,rgba(255,240,220,.10),rgba(0,0,0,0) 60%,rgba(0,0,0,.28))}
-  .props{position:absolute;pointer-events:none}
+  .props{position:absolute;left:var(--x);top:var(--y);pointer-events:none;z-index:1;transform:translate(-50%,-50%) rotate(var(--r))}
+  /* schaduw naargelang hoe hoog het voorwerp boven de tafel ligt (licht van linksboven) */
+  .props.flat{filter:brightness(.96) sepia(.05) drop-shadow(2px 3px 3px rgba(0,0,0,.28))}
+  .props.pen{filter:brightness(.95) drop-shadow(5px 8px 6px rgba(0,0,0,.38))}
+  .props.keys{filter:brightness(.95) sepia(.05) drop-shadow(5px 9px 7px rgba(0,0,0,.42))}
   /* iPhone: scherm 393x852, rand 14px */
   .phone{position:absolute;left:50%;top:50%;width:421px;height:880px;margin:-440px 0 0 -210px;border-radius:70px;background:#000;
     transform:rotate(var(--rot));z-index:2;
@@ -39,7 +43,10 @@
 </head>
 <body>
 <div id="stage">
-  <!-- spullen op tafel komen hier (bv. <img class="props" src="videos/portefeuille.png" style="left:..;top:..;width:..">) -->
+  <!-- spullen op tafel: positie = midden (left/top), breedte, draaiing -->
+  <img class="props flat" src="videos/prop_lijstje.png" style="--x:470px;--y:560px;width:470px;--r:-7deg" alt="">
+  <img class="props pen" src="videos/prop_pen.png" style="--x:430px;--y:935px;width:800px;--r:-20deg" alt="">
+  <img class="props keys" src="videos/prop_sleutels.png" style="--x:1460px;--y:300px;width:560px;--r:12deg" alt="">
   <div class="phone" id="phone">
     <i class="btn" style="left:-8px;top:165px;height:34px"></i>
     <i class="btn" style="left:-8px;top:230px;height:64px"></i>
