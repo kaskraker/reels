@@ -55,6 +55,9 @@ window.REELS = [
       { user: "birgit.aertgeerts", name: "Birgit Aertgeerts", avatar: "pf_birgit.jpg",  sub: "Voorgesteld voor jou" },
       { user: "bert.janssens",     name: "Bert Janssens",     avatar: "pf_bert.jpg",    sub: "Gevolgd door willem.leyssens + 2" }
     ] },
+  { src: "crazy_music.mp4", user: "odwallatoro", avatar: "odwalla.jpg", ring: true, audioThumb: "odwalla_audio.jpg", follow: true,
+    caption: "2026年6月11日（木 …", likes: "7.732", comments: "670", reposts: "462", shares: "16,3 d.",
+    likedBy: "mayodrummer", likedOthers: "7.731", likedAvatars: ["mayo.png"] },
   { src: "redenen.mp4", user: "kasperdumoulin", avatar: "kasper.jpg", verified: false, follow: true,
     caption: "5 redenen waarom De Ideale Wereld mij moet aannemen", likes: "128K", comments: "4.302", reposts: "2.918", shares: "31,4K", followedBy: "", sponsored: false },
   // ---- reclame met een afbeelding  ----

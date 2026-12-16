@@ -198,3 +198,7 @@ body.cbar-on .top,body.cbar-on .nav{opacity:0}
 
 /* lange namen ("humo.be en 2 anderen") op één regel houden */
 .wholine .name{white-space:nowrap}
+
+/* "X en N anderen vinden dit leuk" op een regel */
+.followed.liked{font-size:13px;white-space:nowrap;letter-spacing:-.1px}
+.followed.liked span,.followed.liked b{white-space:nowrap}
