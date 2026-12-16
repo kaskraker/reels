@@ -1,8 +1,8 @@
-// Op een pc: de app in een iPhone tonen (pc.html). Op een telefoon verandert er niets.
+// Op een pc: de app in een iPhone op tafel tonen (tafel.html). Op een telefoon verandert er niets.
 (function () {
   if (window.top === window.self) {
     var pc = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(display-mode: standalone)").matches;
-    if (pc && location.hash !== "#vol") location.replace("pc.html");
+    if (pc && location.hash !== "#vol") location.replace("tafel.html");
     return;
   }
   // in de iPhone-kader: zelfde veilige marges als op een echte iPhone

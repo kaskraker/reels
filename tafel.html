@@ -39,6 +39,10 @@
   #hshadow{position:absolute;left:0;top:0;width:1270px;z-index:3;pointer-events:none;transform-origin:0 0;will-change:transform,filter,opacity;visibility:hidden}
   #help{position:absolute;left:16px;bottom:14px;z-index:9;color:rgba(255,255,255,.85);font:13px/1.5 -apple-system,Segoe UI,Arial,sans-serif;
     background:rgba(0,0,0,.45);padding:8px 12px;border-radius:8px;transition:opacity .4s}
+  #startauto{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.85);color:#fff;text-align:center;padding:20px;font:16px/1.5 -apple-system,Segoe UI,Arial,sans-serif}
+  #startauto button,#resume{border:0;border-radius:30px;background:#fff;color:#111;font:600 20px -apple-system,Segoe UI,Arial,sans-serif;padding:16px 30px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  #resume{position:absolute;right:16px;bottom:16px;z-index:20;font-size:14px;padding:10px 18px}
+  [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -69,6 +73,61 @@
 <script>
   // altijd de nieuwste versie van de app laden (geen oude kopie uit de cache)
   document.getElementById("app").src = "index.html?t=" + Date.now();
+</script>
+<div id="startauto" hidden><button type="button">▶ Klik om te starten</button><p>🔊 Zet je geluid aan. De hand scrolt vanzelf, maar je mag ook zelf scrollen.</p></div>
+<button type="button" id="resume" hidden>▶ Laat de hand verder scrollen</button>
+<script src="timing.js?v=1"></script>
+<script>
+// automatisch afspelen voor wie de link opent (tafel.html#opname = zelf bedienen, zoals vroeger)
+(function () {
+  if (location.hash === "#opname") return;
+  var app = document.getElementById("app"), start = document.getElementById("startauto"), resume = document.getElementById("resume");
+  var started = false, auto = false, cur = -1, t = 0, last = 0, swiped = 0, cards = 0;
+  document.getElementById("help").style.opacity = 0;
+  start.hidden = false;
+
+  start.addEventListener("click", function () {
+    var w = app.contentWindow;
+    if (!w || !w.unlockSound) return;          // app nog aan het laden: klik nog eens
+    w.unlockSound();
+    start.hidden = true; started = true; auto = true; cur = -1;
+    var v = w.document.querySelector(".reel video");
+    if (v) { try { v.currentTime = 0; } catch (e) {} v.play().catch(function () {}); }
+  });
+  function takeOver(e) {
+    if (!started || !auto || (e.target && e.target.id === "resume")) return;
+    auto = false; resume.hidden = false;
+  }
+  resume.addEventListener("click", function () { auto = true; cur = -1; resume.hidden = true; });
+  var TYPES = ["pointerdown", "wheel", "keydown", "touchstart"];
+  TYPES.forEach(function (n) { addEventListener(n, takeOver, true); });
+  app.addEventListener("load", function () { TYPES.forEach(function (n) { app.contentWindow.addEventListener(n, takeOver, true); }); });
+
+  setInterval(function () {
+    var w = app.contentWindow;
+    if (!auto || document.hidden || !w || !w.REELS || !window.swipe) return;
+    var feed = w.document.getElementById("feed");
+    var i = Math.round(feed.scrollTop / feed.clientHeight), sec = feed.children[i], r = w.REELS[i];
+    if (!sec || !r) return;
+    if (i !== cur) { cur = i; t = 0; last = 0; swiped = 0; cards = 0; }
+    var want = (window.TIMING || {})[r.src || r.image || r.type] || 0, v = sec.querySelector("video"), done;
+    if (r.type === "end") return;               // laatste pagina blijft staan
+    if (v) {
+      var d = v.duration;
+      if (!d) return;
+      var stop = Math.min(want || d, d) - 0.55;  // de hand heeft een halve seconde nodig
+      done = v.currentTime >= stop || v.currentTime < last - 1;
+      last = v.currentTime;
+    } else {
+      t += 0.1; done = t >= (want || 7);
+      // kaartjes van "Voorgesteld voor jou" twee keer opzij vegen
+      if (r.type === "suggest" && cards < 2 && t > 1.5 + cards * 2) { cards++; window.swipe("h"); }
+    }
+    if (done && Date.now() - swiped > 2500) { swiped = Date.now(); window.swipe(); }
+  }, 100);
+})();
+</script>
+<script>
 (function () {
   // ===== instellingen =====
   var ROT = -5;            // draaiing van de gsm op tafel (graden)
@@ -79,7 +138,7 @@
   var stage = document.getElementById("stage"), phone = document.getElementById("phone"), app = document.getElementById("app");
   var hand = document.getElementById("hand"), hsh = document.getElementById("hshadow"), help = document.getElementById("help");
   phone.style.setProperty("--rot", ROT + "deg");
-  function fit() { stage.style.transform = "scale(" + Math.max(innerWidth / 1920, innerHeight / 1080) + ")"; }
+  function fit() { stage.style.transform = "scale(" + Math.min(Math.max(innerWidth / 1920, innerHeight / 1080), innerHeight / 920) + ")"; }
   fit(); addEventListener("resize", fit);
   function clock() { var d = new Date(); document.getElementById("clock").textContent = d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2); }
   clock(); setInterval(clock, 5000);
