@@ -41,7 +41,7 @@ window.REELS = [
   { src: "kamelen.mp4", user: "sporza.be", avatar: "sporza_pf.jpg", audioThumb: "sporza_pf.jpg", verified: true, follow: false,
     music: "Originele audio · sporza.be", caption: "Spannende ontknoping in de woestijn 🐪 #kamelenrace", likes: "4.157", comments: "23", reposts: "26", shares: "1.440",
     likedBy: "lukas.lelie", likedOthers: "4.156", likedAvatars: ["lukas.lelie", "ella.leyers", "vincentvoeten"] },
-  { src: "toet.mp4", user: "humo.be", collab: "2 anderen", duoAvatar: "humo_duo.png", audioThumb: "humo_audio.png", reposter: "humo_pf.png", follow: true, commentBar: false,
+  { src: "toet.mp4", fullBar: true, user: "humo.be", collab: "2 anderen", duoAvatar: "humo_duo.png", audioThumb: "humo_audio.png", reposter: "humo_pf.png", follow: true, commentBar: false,
     caption: "Teo is een echte spraakwaterval. Deze keer heeft hij Dina mee in de wagen", likes: "2.285", comments: "27", reposts: "17", shares: "80" },
   { image: "reclame.jpg", imageSize: [1530, 2720], thumbImage: "shirts.jpg",
     tags: [
