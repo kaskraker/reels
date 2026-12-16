@@ -32,6 +32,7 @@
   /* hand */
   #hand{position:absolute;left:0;top:0;width:1270px;z-index:4;pointer-events:none;transform-origin:0 0;
     will-change:transform,filter;visibility:hidden}
+  #hshadow{position:absolute;left:0;top:0;width:1270px;z-index:3;pointer-events:none;transform-origin:0 0;will-change:transform,filter,opacity;visibility:hidden}
   #help{position:absolute;left:16px;bottom:14px;z-index:9;color:rgba(255,255,255,.85);font:13px/1.5 -apple-system,Segoe UI,Arial,sans-serif;
     background:rgba(0,0,0,.45);padding:8px 12px;border-radius:8px;transition:opacity .4s}
 </style>
@@ -54,6 +55,7 @@
       <div class="glare"></div>
     </div>
   </div>
+  <img id="hshadow" src="videos/hand.png" alt="">
   <img id="hand" src="videos/hand.png" alt="">
   <div id="help">Spatie = hand scrolt naar volgende reel · ↑ = vorige · ↓ = volgende zonder hand · H = deze uitleg en muis verbergen</div>
 </div>
@@ -66,7 +68,7 @@
   var TIP_X = 89, TIP_Y = 2;   // vingertop in de handfoto (op 1270 px breed)
   // ========================
   var stage = document.getElementById("stage"), phone = document.getElementById("phone"), app = document.getElementById("app");
-  var hand = document.getElementById("hand"), help = document.getElementById("help");
+  var hand = document.getElementById("hand"), hsh = document.getElementById("hshadow"), help = document.getElementById("help");
   phone.style.setProperty("--rot", ROT + "deg");
   function fit() { stage.style.transform = "scale(" + Math.max(innerWidth / 1920, innerHeight / 1080) + ")"; }
   fit(); addEventListener("resize", fit);
@@ -79,11 +81,16 @@
     return { x: 960 + dx * Math.cos(r) - dy * Math.sin(r), y: 540 + dx * Math.sin(r) + dy * Math.cos(r) };
   }
   function pose(x, y, s, sh) {
-    // hand zo plaatsen dat de vingertop op (x,y) staat; s = schaal (optillen), sh = schaduwafstand
-    return {
-      transform: "translate(" + (x - TIP_X * s) + "px," + (y - TIP_Y * s) + "px) scale(" + s + ")",
-      filter: "brightness(.93) sepia(.07) drop-shadow(" + sh * 0.7 + "px " + sh + "px " + (sh * 0.9 + 6) + "px rgba(0,0,0," + (0.42 - sh * 0.003) + "))"
-    };
+    // hand zo plaatsen dat de vingertop op (x,y) staat; s = schaal (optillen)
+    return { transform: "translate(" + (x - TIP_X * s) + "px," + (y - TIP_Y * s) + "px) scale(" + s + ")",
+             filter: "brightness(.93) sepia(.07)" };
+  }
+  function spose(x, y, s, h) {
+    // schaduw: zelfde vorm, maar uitvergroot vanuit de vingertop (licht van linksboven).
+    // h = hoogte boven het scherm: 0 = vinger raakt het glas (schaduw sluit aan op de vingertop)
+    var k = 1.03 + h * 0.0012, o = 7 + h * 0.5;
+    return { transform: "translate(" + (x - TIP_X * s) + "px," + (y - TIP_Y * s) + "px) scale(" + s + ") translate(" + TIP_X + "px," + TIP_Y + "px) scale(" + k + ") translate(" + (o * 0.8 - TIP_X) + "px," + (o - TIP_Y) + "px)",
+             filter: "brightness(0) blur(" + (4 + h * 0.3) + "px)", opacity: Math.max(0.25, 0.6 - h * 0.006) };
   }
   var busy = false;
   function swipe() {
@@ -92,16 +99,20 @@
     var a = onPhone(0, TOUCH_Y * 852), b = onPhone(0, TOUCH_Y * 852 - SWIPE);
     var off = { x: a.x + 760, y: a.y + 820 };
     hand.style.visibility = "visible";
-    var anim = hand.animate([
-      Object.assign(pose(off.x, off.y, 1.05, 60), { offset: 0, easing: "cubic-bezier(.2,.7,.3,1)" }),
-      Object.assign(pose(a.x + 14, a.y + 18, 1.035, 42), { offset: 0.30, easing: "ease-out" }),
-      Object.assign(pose(a.x, a.y, 1, 16), { offset: 0.38, easing: "cubic-bezier(.4,0,.2,1)" }),   // raakt het scherm
-      Object.assign(pose(b.x, b.y, 1, 16), { offset: 0.56, easing: "ease-out" }),                  // veegt omhoog
-      Object.assign(pose(b.x + 30, b.y - 10, 1.03, 38), { offset: 0.64, easing: "cubic-bezier(.5,0,.9,.6)" }),
-      Object.assign(pose(off.x + 120, off.y + 80, 1.05, 60), { offset: 1 })
-    ], { duration: 1250, fill: "forwards" });
+    var K = [ // [x, y, schaal, hoogte boven het glas, offset, easing]
+      [off.x, off.y, 1.05, 60, 0, "cubic-bezier(.2,.7,.3,1)"],
+      [a.x + 14, a.y + 18, 1.035, 40, 0.30, "ease-out"],
+      [a.x, a.y, 1, 0, 0.38, "cubic-bezier(.4,0,.2,1)"],     // raakt het scherm
+      [b.x, b.y, 1, 0, 0.56, "ease-out"],                    // veegt omhoog
+      [b.x + 30, b.y - 10, 1.03, 36, 0.64, "cubic-bezier(.5,0,.9,.6)"],
+      [off.x + 120, off.y + 80, 1.05, 60, 1, "linear"]
+    ];
+    hsh.style.visibility = "visible";
+    var opt = { duration: 1250, fill: "forwards" };
+    var anim = hand.animate(K.map(function (k) { return Object.assign(pose(k[0], k[1], k[2]), { offset: k[4], easing: k[5] }); }), opt);
+    hsh.animate(K.map(function (k) { return Object.assign(spose(k[0], k[1], k[2], k[3]), { offset: k[4], easing: k[5] }); }), opt);
     setTimeout(function () { var w = app.contentWindow; if (w && w.step) w.step(1); }, 1250 * 0.40);
-    anim.onfinish = function () { hand.style.visibility = "hidden"; busy = false; };
+    anim.onfinish = function () { hand.style.visibility = "hidden"; hsh.style.visibility = "hidden"; busy = false; };
   }
   window.swipe = swipe;
 
