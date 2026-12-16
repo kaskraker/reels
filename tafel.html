@@ -76,7 +76,7 @@
 </script>
 <div id="startauto" hidden><button type="button">▶ Klik om te starten</button><p>🔊 Zet je geluid aan. De hand scrolt vanzelf, maar je mag ook zelf scrollen.</p></div>
 <button type="button" id="resume" hidden>▶ Laat de hand verder scrollen</button>
-<script src="timing.js?v=1"></script>
+<script src="timing.js?v=2"></script>
 <script>
 // automatisch afspelen voor wie de link opent (tafel.html#opname = zelf bedienen, zoals vroeger)
 (function () {
@@ -120,8 +120,8 @@
       last = v.currentTime;
     } else {
       t += 0.1; done = t >= (want || 7);
-      // kaartjes van "Voorgesteld voor jou" twee keer opzij vegen
-      if (r.type === "suggest" && cards < 2 && t > 1.5 + cards * 2) { cards++; window.swipe("h"); }
+      // "Voorgesteld voor jou": even kijken, dan met de hand snel door alle kaartjes
+      if (r.type === "suggest" && !cards && t > 0.6 && window.swipeCards()) cards = 1;
     }
     if (done && Date.now() - swiped > 2500) { swiped = Date.now(); window.swipe(); }
   }, 100);
@@ -190,6 +190,34 @@
     anim.onfinish = function () { hand.style.visibility = "hidden"; hsh.style.visibility = "hidden"; busy = false; };
   }
   window.swipe = swipe;
+
+  // "Voorgesteld voor jou": de hand blijft in beeld en veegt een paar keer na elkaar door alle kaartjes
+  function swipeCards() {
+    var w = app.contentWindow, ri = w && w.rowInfo && w.rowInfo();
+    if (busy || !ri) return false;
+    busy = true;
+    var y = ri.top + ri.height * 0.55 - 426;
+    var a = onPhone(130, y), b = onPhone(-140, y + 6);
+    var off = { x: a.x + 760, y: a.y + 820 };
+    var N = 3, IN = 420, STROKE = 650, OUT = 420, total = IN + N * STROKE + OUT;
+    var K = [[off.x, off.y, 1.05, 60, 0, "cubic-bezier(.2,.7,.3,1)"]];
+    for (var n = 0; n < N; n++) {
+      var s = IN + n * STROKE;
+      K.push([a.x, a.y, 1, 0, s / total, "cubic-bezier(.4,0,.2,1)"]);                // vinger raakt het glas
+      K.push([b.x, b.y, 1, 0, (s + 330) / total, "ease-out"]);                        // veegt naar links
+      K.push([(a.x + b.x) / 2, a.y + 24, 1.035, 40, (s + 500) / total, "ease-in-out"]); // optillen en terug
+      setTimeout(function () { if (w.hstep) w.hstep(2); }, s + 40);
+    }
+    K.push([a.x + 10, a.y + 14, 1.03, 30, (IN + N * STROKE) / total, "cubic-bezier(.5,0,.9,.6)"]);
+    K.push([off.x, off.y, 1.05, 60, 1, "linear"]);
+    hand.style.visibility = hsh.style.visibility = "visible";
+    var opt = { duration: total, fill: "forwards" };
+    var anim = hand.animate(K.map(function (k) { return Object.assign(pose(k[0], k[1], k[2]), { offset: k[4], easing: k[5] }); }), opt);
+    hsh.animate(K.map(function (k) { return Object.assign(spose(k[0], k[1], k[2], k[3]), { offset: k[4], easing: k[5] }); }), opt);
+    anim.onfinish = function () { hand.style.visibility = hsh.style.visibility = "hidden"; busy = false; };
+    return true;
+  }
+  window.swipeCards = swipeCards;
 
   function sound() { try { var w = app.contentWindow; if (w && w.unlockSound) w.unlockSound(); } catch (x) {} }
   addEventListener("pointerdown", sound, true);
