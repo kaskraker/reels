@@ -100,7 +100,7 @@
     ov.className = "okpage";
     ov.innerHTML =
       '<div class="oktop"><button class="okback" aria-label="Terug"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg></button>' +
-        '<div class="oklogo">only<b>sokken</b> 🧦</div><span></span></div>' +
+        '<div class="oklogo">only<b>socks</b> 🧦</div><span></span></div>' +
       '<div class="okscroll">' +
         '<div class="okbanner"><span>🧦</span><span>🧦</span><span>🧦</span><span>🧦</span><span>🧦</span></div>' +
         '<div class="okprof"><div class="okav" style="' + pic(r.avatar || "hireme.jpg", 0) + '"></div>' +
