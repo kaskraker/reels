@@ -124,6 +124,8 @@
     ["touchmove", "wheel"].forEach(function (t) { ov.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
   }
 
+  window.openSokken = openSokken;
+
   window.REELS.forEach(function (r, i) {
     if (r.type === "suggest") { feed.appendChild(buildSuggest(r)); return; }
     if (r.type === "end") { feed.appendChild(buildEnd(r)); return; }
