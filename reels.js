@@ -15,7 +15,7 @@
 //  audioThumb: (optioneel) afbeelding voor het vierkantje rechtsonder (anders de avatar)
 // ============================================================
 // verhoog dit getal als je een video vervangt door een nieuwe met dezelfde naam
-window.VIDEO_VERSION = 18;
+window.VIDEO_VERSION = 19;
 
 window.ME = "";        // jouw profielfoto rechtsonder, bv. "ik.jpg" in de map videos
 window.FRIENDS = ["pf_lukas.jpg", "pf_willem.jpg", "pf_jade.jpg"];  // fotootjes naast "Vrienden"
@@ -33,7 +33,7 @@ window.KNOWN_AVATARS = {
 };
 
 window.REELS = [
-  { src: "reel1.mp4", user: "kasperdumoulin", avatar: "kasper.jpg", verified: false, follow: true, caption: "", likes: "48,2K", comments: "1.312", reposts: "2.107", shares: "5.844", followedBy: "lukas.lelie",   others: "3.512", sponsored: false },
+  { src: "reel1.mp4", user: "kasperdumoulin", avatar: "kasper.jpg", verified: false, follow: true, caption: "", likes: "4", comments: "0", reposts: "", shares: "", followedBy: "", sponsored: false },
   { src: "kamelen.mp4", user: "sporza.be", avatar: "sporza_pf.jpg", audioThumb: "sporza_pf.jpg", verified: true, follow: false,
     music: "Originele audio · sporza.be", caption: "Spannende ontknoping in de woestijn 🐪 #kamelenrace", likes: "4.157", comments: "23", reposts: "26", shares: "1.440",
     likedBy: "lukas.lelie", likedOthers: "4.156", likedAvatars: ["lukas.lelie", "ella.leyers", "vincentvoeten"] },

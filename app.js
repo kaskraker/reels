@@ -258,8 +258,17 @@
     el.addEventListener("pointerup", function (e) { end(e, false); });
     el.addEventListener("pointercancel", function (e) { end(e, true); });
 
+    // zodra een reel in beeld schuift: alvast stil laten lopen, het geluid volgt in _play
+    el._pre = function () {
+      if (el._active || el._rolling || el._left || !v.getAttribute("src")) return;
+      el._rolling = true;
+      v.muted = true;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { el._rolling = false; });
+    };
     el._play = function () {
       if (!v.getAttribute("src")) return;
+      el._rolling = false;
       v.muted = muted;
       var p = v.play();
       if (p && p.catch) p.catch(function () {
@@ -270,9 +279,11 @@
       });
     };
     el._pause = function () {
+      el._rolling = false;
+      el._left = true;      // net weggeswipet: niet opnieuw starten tot het scrollen stopt
       v.pause();
       // terugspoelen gebeurt al buiten beeld, zodat de video bij terugkomen meteen kan starten
-      setTimeout(function () { if (!el._active) { try { v.currentTime = 0; } catch (e) {} if (el._bar) el._bar.style.width = "0"; } }, 350);
+      setTimeout(function () { if (!el._active && !el._rolling) { try { v.currentTime = 0; } catch (e) {} if (el._bar) el._bar.style.width = "0"; } }, 350);
     };
   }
 
@@ -313,6 +324,21 @@
     scrollT = setTimeout(function () { document.body.classList.remove("scrolling"); }, 160);
   }, { passive: true });
 
+  // de volgende (of vorige) reel start bij de eerste pixel die in beeld komt
+  var settleT = null;
+  function settle() {
+    Array.prototype.forEach.call(feed.children, function (sec) {
+      if (sec._rolling && !sec._active) sec._pause();
+      sec._left = false;
+    });
+  }
+  feed.addEventListener("scroll", function () {
+    clearTimeout(settleT); settleT = setTimeout(settle, 200);
+    var h = feed.clientHeight, pos = feed.scrollTop / h, a = Math.floor(pos), off = pos - a;
+    if (off < 0.004 || off > 0.996) return;
+    [a, a + 1].forEach(function (i) { var sec = feed.children[i]; if (sec && sec._pre) sec._pre(); });
+  }, { passive: true });
+
   // speel alleen de reel die in beeld is
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
@@ -329,10 +355,10 @@
     if (blessed) return; blessed = true;
     Array.prototype.forEach.call(document.querySelectorAll("video"), function (v) {
       var sec = v.closest(".reel");
-      if (!v.getAttribute("src") || (sec && sec._active)) return;
+      if (!v.getAttribute("src") || (sec && (sec._active || sec._rolling))) return;
       var wasMuted = v.muted; v.muted = true;
       var p = v.play();
-      if (p && p.then) p.then(function () { if (!(sec && sec._active)) v.pause(); v.muted = wasMuted; }).catch(function () {});
+      if (p && p.then) p.then(function () { if (sec && (sec._active || sec._rolling)) return; v.pause(); try { v.currentTime = 0; } catch (e) {} v.muted = wasMuted; }).catch(function () {});
     });
   }
   function kickActive() {
