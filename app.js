@@ -353,7 +353,7 @@
       var p = v.play();
       if (p && p.catch) p.catch(function () {
         // autoplay met geluid geweigerd -> stil starten
-        if (!muted) { muted = true; autoMuted = true; }
+        if (!muted) { muted = true; autoMuted = true; showStart(); }
         v.muted = true;
         v.play().catch(function () { needsKick = true; });
       });
@@ -457,8 +457,34 @@
     });
   }
   ["touchend", "click", "pointerup", "keydown"].forEach(function (t) { document.addEventListener(t, unlock, true); });
+  // startscherm "Tik om te starten" als de browser geen geluid toelaat zonder tik
+  // (niet in de beginscherm-app op iPhone: daar zet de eerste aanraking het geluid aan)
+  var startEl = null;
+  function isStandalone() { return window.navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches); }
+  function showStart() {
+    if (startEl || isStandalone()) return;
+    startEl = document.createElement("div");
+    startEl.className = "startscr";
+    startEl.innerHTML = '<button class="startbtn" aria-label="Start met geluid">' +
+      '<svg viewBox="0 0 24 24" fill="#111"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>' +
+      '<div class="starttxt">Tik om te starten</div><div class="startsub">🔊 met geluid</div>';
+    document.body.appendChild(startEl);
+    startEl.addEventListener("click", function (e) {
+      e.stopPropagation();
+      unlock({ type: "click" }); skipTap = false;
+      hideStart(true);
+    });
+  }
+  function hideStart(restart) {
+    if (!startEl) return;
+    var s = startEl; startEl = null;
+    s.classList.add("gone"); setTimeout(function () { s.remove(); }, 300);
+    if (restart) Array.prototype.forEach.call(document.querySelectorAll(".reel"), function (sec) {
+      if (sec._active && sec._video) { sec._video.currentTime = 0; sec._video.play().catch(function () {}); }
+    });
+  }
   // vanuit de tafelpagina (spatie/klik buiten de gsm): geluid aanzetten
-  window.unlockSound = function () { unlock({ type: "keydown" }); skipTap = false; };
+  window.unlockSound = function () { unlock({ type: "keydown" }); skipTap = false; hideStart(true); };
   feed.addEventListener("scroll", function () { if (autoMuted) setTimeout(function () { unlock({ type: "scroll" }); }, 0); }, { passive: true });
 
   // voortgangsbalk elke frame bijwerken (vloeiend zoals in de echte app)
