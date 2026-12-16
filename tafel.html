@@ -42,6 +42,9 @@
   #startauto{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.85);color:#fff;text-align:center;padding:20px;font:16px/1.5 -apple-system,Segoe UI,Arial,sans-serif}
   #startauto button,#resume{border:0;border-radius:30px;background:#fff;color:#111;font:600 20px -apple-system,Segoe UI,Arial,sans-serif;padding:16px 30px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4)}
   #resume{position:absolute;right:16px;bottom:16px;z-index:20;font-size:14px;padding:10px 18px}
+  /* "Start opnieuw" naast de gsm, verschijnt op de laatste pagina */
+  #restart{position:absolute;left:1232px;top:830px;z-index:19;border:0;border-radius:40px;background:#fff;color:#111;font:700 24px -apple-system,Segoe UI,Arial,sans-serif;padding:18px 30px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .15s}
+  #restart:hover{transform:scale(1.07)}
   [hidden]{display:none!important}
 </style>
 </head>
@@ -66,6 +69,7 @@
       <div class="glare"></div>
     </div>
   </div>
+  <button type="button" id="restart" hidden>↻ Start opnieuw</button>
   <img id="hshadow" src="videos/hand.png" alt="">
   <img id="hand" src="videos/hand.png" alt="">
   <div id="help">Spatie = hand scrolt naar volgende reel · → = hand veegt kaartjes opzij (Voorgesteld voor jou) · ← = kaartjes terug · ↑ = vorige · ↓ = volgende zonder hand · H = deze uitleg en muis verbergen</div>
@@ -95,10 +99,29 @@
     if (v) { try { v.currentTime = 0; } catch (e) {} v.play().catch(function () {}); }
   });
   function takeOver(e) {
-    if (!started || !auto || (e.target && e.target.id === "resume")) return;
+    if (!started || !auto || (e.target && (e.target.id === "resume" || e.target.id === "restart"))) return;
     auto = false; resume.hidden = false;
   }
   resume.addEventListener("click", function () { auto = true; cur = -1; resume.hidden = true; });
+  var restart = document.getElementById("restart");
+  restart.addEventListener("click", function () {
+    var w = app.contentWindow, doc = w.document, feed = doc.getElementById("feed");
+    Array.prototype.forEach.call(doc.querySelectorAll(".okpage,.sheet,.prof"), function (x) {
+      var back = x.querySelector(".pback"); if (back) back.click(); else x.remove();
+    });
+    Array.prototype.forEach.call(doc.querySelectorAll(".srow"), function (x) { x.scrollLeft = 0; });
+    feed.scrollTo({ top: 0, behavior: "auto" });
+    var v = doc.querySelector(".reel video");
+    if (v) { try { v.currentTime = 0; } catch (e) {} v.play().catch(function () {}); }
+    auto = true; cur = -1; resume.hidden = true; restart.hidden = true; restart.blur();
+  });
+  // knop tonen zodra de laatste pagina in beeld is
+  setInterval(function () {
+    var w = app.contentWindow, feed = w && w.document.getElementById("feed");
+    if (!started || !feed || !feed.children.length) return;
+    restart.hidden = Math.round(feed.scrollTop / feed.clientHeight) !== feed.children.length - 1;
+    if (!restart.hidden) resume.hidden = true;
+  }, 250);
   var TYPES = ["pointerdown", "wheel", "keydown", "touchstart"];
   TYPES.forEach(function (n) { addEventListener(n, takeOver, true); });
   app.addEventListener("load", function () { TYPES.forEach(function (n) { app.contentWindow.addEventListener(n, takeOver, true); }); });
