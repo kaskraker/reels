@@ -165,3 +165,28 @@ body.scrolling .top{opacity:0}
 .sizes span{flex:1;text-align:center;padding:9px 0;border-radius:10px;border:1px solid #3a3a3c;font-size:14px;font-weight:600;cursor:pointer}
 .sizes span.on{border-color:#fff;background:#fff;color:#000}
 .buy{width:100%;height:46px;border:0;border-radius:12px;color:#fff;font:inherit;font-size:16px;font-weight:600;-webkit-appearance:none}
+
+/* reel geopend via een link: pijltje terug en opmerkingenbalk */
+.top,.nav{transition:opacity .18s ease}
+body.cbar-on .top,body.cbar-on .nav{opacity:0}
+.name em{font-style:normal;font-weight:400}
+.reel.cbar{background:#0c0f14}
+.reel.cbar video{bottom:84px;height:calc(100% - 84px)}
+.reel.cbar::after{bottom:84px;height:30%}
+.cback,.cplus{position:absolute;z-index:6;top:calc(var(--safe-t) + 14px);width:24px;height:24px}
+.cback{left:25px}
+.cplus{right:18.5px}
+.cfoot{position:absolute;left:0;right:0;bottom:0;height:84px;background:#0c0f14;z-index:5}
+.cpill{position:absolute;left:16px;right:14px;top:9px;height:48px;border-radius:24px;background:#1a1d20;padding-left:20px;font-size:16px;line-height:48px;color:#f2f2f2}
+.reel.cbar .progress{left:0;right:0;bottom:83px;height:2px;border-radius:0;background:rgba(255,255,255,.2)}
+.reel.cbar .progress i{background:rgba(255,255,255,.65);border-radius:0}
+.reel.cbar .actions{right:.5px;bottom:153px}
+.reel.cbar .act:not(.menu){margin-bottom:21.5px}
+.reel.cbar .meta{bottom:104px}
+.reel.cbar .who{margin-bottom:9px}
+.reel.cbar .caption{margin-bottom:0}
+.reel.cbar .name{font-size:15px;white-space:nowrap}
+.reel.cbar .follow{margin-left:12px;white-space:nowrap;font-size:14px;padding:3px 8px}
+.avatar.duo{width:36.7px;height:36.3px;border-radius:0;background-size:100% 100%}
+.reel.cbar .whocol{margin-left:6px}
+.reel.cbar .athumb{right:15.5px;bottom:104px;width:30px;height:30px;border:0;border-radius:8.5px}

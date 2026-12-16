@@ -10,6 +10,8 @@
 //  others:     het getal N in die regel
 //  sponsored:  true = "Gesponsord" rechts onderaan
 //  verified:   true = blauw vinkje naast de naam
+//  collab:     (optioneel) tweede account: "user en collab" · duoAvatar: dubbele profielfoto
+//  commentBar: true = scherm met pijltje terug en "Opmerking toevoegen..." i.p.v. kop en navigatiebalk
 //  audioThumb: (optioneel) afbeelding voor het vierkantje rechtsonder (anders de avatar)
 // ============================================================
 // verhoog dit getal als je een video vervangt door een nieuwe met dezelfde naam
@@ -35,7 +37,8 @@ window.REELS = [
   { src: "kamelen.mp4", user: "sporza.be", avatar: "sporza_pf.jpg", audioThumb: "sporza_pf.jpg", verified: true, follow: false,
     music: "Originele audio · sporza.be", caption: "Spannende ontknoping in de woestijn 🐪 #kamelenrace", likes: "4.157", comments: "23", reposts: "26", shares: "1.440",
     likedBy: "lukas.lelie", likedOthers: "4.156", likedAvatars: ["lukas.lelie", "ella.leyers", "vincentvoeten"] },
-  { src: "reel2.mp4", user: "lotte_en_co",     follow: true,  caption: "Het moet haalbaar blijven he 😅",        likes: "8.912", comments: "142",   reposts: "",    shares: "587",   followedBy: "willem.leyssens", others: "1.847", sponsored: false },
+  { src: "monke.mp4", user: "monke", collab: "joren.desmedt", duoAvatar: "monke_duo.png", audioThumb: "monke_audio.png", follow: true, commentBar: true,
+    caption: "CONSCIOUS NEW YEAR’S EVE ✨ …", likes: "75", comments: "10", reposts: "2", shares: "1.184" },
   { src: "reel3.mp4", user: "jonasvdb",        follow: true,  caption: "Voorrang van rechts!! #verkeer",         likes: "45,1K", comments: "1.021", reposts: "312", shares: "6.310", followedBy: "ella.leyers",   others: "402",      sponsored: false },
   // ---- pagina "Voorgesteld voor jou" (staat tussen reel 3 en reel 4) ----
   { type: "suggest", title: "Voorgesteld voor jou", subtitle: "Volg accounts die je misschien kent",

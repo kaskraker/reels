@@ -73,8 +73,8 @@
       '</div>' +
       '<div class="meta">' +
         (r.cta ? '<div class="cta" style="background:' + esc(r.ctaColor || "#d94848") + '"><span>' + esc(r.cta) + '</span>' + ICON.ext + '</div>' : '') +
-        '<div class="who"><div class="avatar' + (r.ring ? ' ring' : '') + '" style="' + pic(r.avatar, i) + '"></div>' +
-          '<div class="whocol"><div class="wholine"><span class="name">' + esc(r.user) + '</span>' + (r.verified ? BADGE : '') +
+        '<div class="who"><div class="avatar' + (r.ring ? ' ring' : '') + (r.duoAvatar ? ' duo' : '') + '" style="' + pic(r.duoAvatar || r.avatar, i) + '"></div>' +
+          '<div class="whocol"><div class="wholine"><span class="name">' + esc(r.user) + (r.collab ? ' <em>en</em> ' + esc(r.collab) : '') + '</span>' + (r.verified ? BADGE : '') +
           (r.follow ? '<button class="follow">Volgen</button>' : '') + '</div>' +
           (r.music ? '<div class="music">' + ICON.note + '<span>' + esc(r.music) + '</span></div>' : '') +
           '</div></div>' +
@@ -94,6 +94,13 @@
       (r.image ? '' : '<div class="athumb" style="' + pic(r.audioThumb || r.avatar, i) + '"></div>' +
       '<div class="progress"><i></i></div>');
     if (r.image) el.classList.add("ad");
+    if (r.commentBar) {
+      el.classList.add("cbar");
+      el.insertAdjacentHTML("beforeend",
+        '<svg class="cback" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2 7 12l10 10"/></svg>' +
+        '<svg class="cplus" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M12 2v20M2 12h20"/></svg>' +
+        '<div class="cfoot"><div class="cpill">Opmerking toevoegen...</div></div>');
+    }
     feed.appendChild(el);
     if (r.tags) addTags(el, r);
     setup(el, r);
@@ -309,7 +316,7 @@
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
       if (en.isIntersecting && en.intersectionRatio >= 0.5) {
-        if (!en.target._active) { en.target._active = true; en.target._play && en.target._play(); }
+        if (!en.target._active) { en.target._active = true; document.body.classList.toggle("cbar-on", en.target.classList.contains("cbar")); en.target._play && en.target._play(); }
       } else if (en.target._active || !en.isIntersecting) { en.target._active = false; en.target._pause && en.target._pause(); }
     });
   }, { threshold: [0, 0.5, 1] });
