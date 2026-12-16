@@ -202,3 +202,22 @@ body.cbar-on .top,body.cbar-on .nav{opacity:0}
 /* "X en N anderen vinden dit leuk" op een regel */
 .followed.liked{font-size:13px;white-space:nowrap;letter-spacing:-.1px}
 .followed.liked span,.followed.liked b{white-space:nowrap}
+
+/* ===== eindslide "HIRE ME" ===== */
+@font-face{font-family:"Anton";src:url("fonts/Anton-Regular.ttf") format("truetype");font-display:block}
+.reel.endslide{display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:radial-gradient(circle at 18% 22%,#ff3d7f 0,rgba(255,61,127,0) 42%),radial-gradient(circle at 85% 30%,#ffb020 0,rgba(255,176,32,0) 40%),radial-gradient(circle at 70% 88%,#7b3dff 0,rgba(123,61,255,0) 48%),#14070f}
+.reel.endslide::after{display:none}
+.ebox{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 22px;margin-top:10px}
+.ephoto{width:150px;height:150px;border-radius:50%;background-size:cover;background-position:center;
+  box-shadow:0 0 0 4px #fff,0 0 0 8px rgba(255,255,255,.25),0 18px 40px rgba(0,0,0,.45)}
+.etitle{font-family:"Anton",Impact,"Arial Narrow",sans-serif;font-weight:400;font-size:88px;line-height:.95;letter-spacing:1px;margin:26px 0 6px;color:#fff;
+  text-shadow:0 4px 0 rgba(0,0,0,.25),0 10px 30px rgba(0,0,0,.35);transform:rotate(-3deg)}
+.esub{font-size:15px;opacity:.85;margin-bottom:6px}
+.elines{display:flex;flex-direction:column;gap:10px;margin-top:22px;width:100%;max-width:330px}
+.eline{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.13);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-decoration:none;font-size:14.5px;font-weight:600;text-align:left}
+.eline i{flex:none;width:22px;height:22px;display:flex}
+.eline i svg{width:22px;height:22px}
+.eline span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eline em{display:block;font-style:normal;font-weight:400;font-size:12px;opacity:.7}

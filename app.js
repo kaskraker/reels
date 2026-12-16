@@ -53,8 +53,32 @@
 
   if (window.ME) document.querySelector(".me").style.backgroundImage = "url('videos/" + window.ME + "')";
 
+  // eindslide ("HIRE ME") met foto en contactgegevens
+  var EICON = {
+    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>',
+    tel: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h3.5l1.8 4.6-2.3 1.5a11 11 0 0 0 6.4 6.4l1.5-2.3 4.6 1.8V19a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 5.7 2 2 0 0 1 5 3.5z"/></svg>',
+    in: '<svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="#fff"/><path d="M7 10v7M7 7.2v.1M11 17v-4.2c0-1.6 1-2.8 2.5-2.8s2.5 1 2.5 2.8V17M11 10v7" stroke="#0a66c2" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>'
+  };
+  function buildEnd(r) {
+    var el = document.createElement("section");
+    el.className = "reel endslide";
+    var lines = (r.lines || []).map(function (l) {
+      var inner = '<i>' + (EICON[l.icon] || "") + '</i><span>' + esc(l.text) + (l.note ? ' <em>' + esc(l.note) + '</em>' : '') + '</span>';
+      return l.href ? '<a class="eline" href="' + esc(l.href) + '" target="_blank" rel="noopener">' + inner + '</a>' : '<div class="eline">' + inner + '</div>';
+    }).join("");
+    el.innerHTML = '<div class="ebox">' +
+      '<div class="ephoto" style="' + pic(r.photo, 0) + '"></div>' +
+      '<h1 class="etitle">' + esc(r.title || "HIRE ME") + '</h1>' +
+      (r.subtitle ? '<div class="esub">' + esc(r.subtitle) + '</div>' : '') +
+      '<div class="elines">' + lines + '</div></div>';
+    Array.prototype.forEach.call(el.querySelectorAll("a"), function (x) { x.addEventListener("click", function (e) { e.stopPropagation(); }); });
+    return el;
+  }
+
   window.REELS.forEach(function (r, i) {
     if (r.type === "suggest") { feed.appendChild(buildSuggest(r)); return; }
+    if (r.type === "end") { feed.appendChild(buildEnd(r)); return; }
     var el = document.createElement("section");
     el.className = "reel";
     el.innerHTML =
