@@ -15,7 +15,7 @@
 //  audioThumb: (optioneel) afbeelding voor het vierkantje rechtsonder (anders de avatar)
 // ============================================================
 // verhoog dit getal als je een video vervangt door een nieuwe met dezelfde naam
-window.VIDEO_VERSION = 23;
+window.VIDEO_VERSION = 24;
 
 // waar het einde van een video op de voortgangsbalk valt (0.5 = halverwege); de balk raakt nooit helemaal vol
 window.PROGRESS_END = 0.5;
@@ -45,9 +45,9 @@ window.REELS = [
     caption: "Teo is een echte spraakwaterval. Deze keer heeft hij Dina mee in de wagen", likes: "2.285", comments: "27", reposts: "17", shares: "80" },
   { image: "reclame.jpg", imageSize: [1530, 2720], thumbImage: "shirts.jpg",
     tags: [
-      { name: "rode mehdi",           product: "Kerstshirt \u201CRode Mehdi\u201D",           price: "\u20AC 24,95", box: [189, 1640, 491, 1720],  center: [260, 1550] },
+      { name: "mehdi christmas",      product: "Kerstshirt \u201CMehdi Christmas\u201D",           price: "\u20AC 24,95", box: [161, 1640, 579, 1720],  center: [260, 1550] },
       { name: "jean-claude betlegem", product: "Kerstshirt \u201CJean-Claude Betlegem\u201D", price: "\u20AC 24,95", box: [455, 1785, 985, 1865],  center: [670, 1550] },
-      { name: "benito ramadan",       product: "Kerstshirt \u201CBenito Ramadan\u201D",       price: "\u20AC 24,95", box: [922, 1405, 1318, 1485], center: [1140, 1550] }
+      { name: "benito kerstraman",    product: "Kerstshirt \u201CBenito Kerstraman\u201D",       price: "\u20AC 24,95", box: [879, 1405, 1331, 1485], center: [1140, 1550] }
     ],
     user: "stoutesanta", avatar: "stoutesanta.jpg", ring: true, verified: true, follow: true,
     caption: "Het foutste kerstcadeau van het jaar 🎅 Ontwerp je eigen shirt", cta: "Shoppen", ctaColor: "#c62f2f", sponsored: true,
