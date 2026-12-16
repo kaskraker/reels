@@ -15,7 +15,7 @@
 //  audioThumb: (optioneel) afbeelding voor het vierkantje rechtsonder (anders de avatar)
 // ============================================================
 // verhoog dit getal als je een video vervangt door een nieuwe met dezelfde naam
-window.VIDEO_VERSION = 15;
+window.VIDEO_VERSION = 16;
 
 window.ME = "";        // jouw profielfoto rechtsonder, bv. "ik.jpg" in de map videos
 window.FRIENDS = ["pf_lukas.jpg", "pf_willem.jpg", "pf_jade.jpg"];  // fotootjes naast "Vrienden"
@@ -39,6 +39,7 @@ window.REELS = [
     likedBy: "lukas.lelie", likedOthers: "4.156", likedAvatars: ["lukas.lelie", "ella.leyers", "vincentvoeten"] },
   { src: "monke.mp4", user: "monke", collab: "joren.desmedt", duoAvatar: "monke_duo.png", audioThumb: "monke_audio.png", follow: true, commentBar: true,
     caption: "CONSCIOUS NEW YEAR’S EVE ✨ …", likes: "75", comments: "10", reposts: "2", shares: "1.184" },
+  { src: "toet.mp4", user: "kasperdumoulin", avatar: "kasper.jpg", verified: false, follow: true, caption: "Toet toet Teo 🚗", likes: "12,4K", comments: "386", reposts: "512", shares: "1.904", followedBy: "willem.leyssens", others: "1.847", sponsored: false },
   { src: "reel3.mp4", user: "jonasvdb",        follow: true,  caption: "Voorrang van rechts!! #verkeer",         likes: "45,1K", comments: "1.021", reposts: "312", shares: "6.310", followedBy: "ella.leyers",   others: "402",      sponsored: false },
   // ---- pagina "Voorgesteld voor jou" (staat tussen reel 3 en reel 4) ----
   { type: "suggest", title: "Voorgesteld voor jou", subtitle: "Volg accounts die je misschien kent",
