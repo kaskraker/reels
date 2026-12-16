@@ -44,7 +44,6 @@ window.REELS = [
     caption: "CONSCIOUS NEW YEAR’S EVE ✨ …", likes: "75", comments: "10", reposts: "2", shares: "1.184" },
   { src: "toet.mp4", user: "humo.be", collab: "2 anderen", duoAvatar: "humo_duo.png", audioThumb: "humo_audio.png", reposter: "humo_pf.png", follow: true, commentBar: false,
     caption: "Teo is een echte spraakwaterval. Deze keer heeft hij Dina mee in de wagen", likes: "2.285", comments: "27", reposts: "17", shares: "80" },
-  { src: "lukas.mp4", user: "lukas.lelie", avatar: "pf_lukas.jpg", follow: true, caption: "", likes: "1.204", comments: "38", reposts: "", shares: "112", followedBy: "ella.leyers", others: "402", sponsored: false },
   // ---- pagina "Voorgesteld voor jou" (staat tussen reel 3 en reel 4) ----
   { type: "suggest", title: "Voorgesteld voor jou", subtitle: "Volg accounts die je misschien kent",
     people: [
