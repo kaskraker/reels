@@ -36,15 +36,26 @@ window.KNOWN_AVATARS = {
 };
 
 window.REELS = [
-  { src: "reel1.mp4", fullBar: true, user: "kasperdumoulin", avatar: "kasper.jpg", verified: false, follow: true, caption: "", likes: "4", comments: "0", reposts: "", shares: "", followedBy: "", sponsored: false },
+  { src: "monke.mp4", user: "monke", collab: "joren.desmedt", duoAvatar: "monke_duo.png", audioThumb: "monke_audio.png", follow: true, commentBar: false,
+    caption: "CONSCIOUS NEW YEAR’S EVE ✨ …", likes: "75", comments: "10", reposts: "2", shares: "1.184" },
   { src: "kamelen.mp4", user: "sporza.be", avatar: "sporza_pf.jpg", audioThumb: "sporza_pf.jpg", verified: true, follow: false,
     music: "Originele audio · sporza.be", caption: "Spannende ontknoping in de woestijn 🐪 #kamelenrace", likes: "4.157", comments: "23", reposts: "26", shares: "1.440",
     likedBy: "lukas.lelie", likedOthers: "4.156", likedAvatars: ["lukas.lelie", "ella.leyers", "vincentvoeten"] },
-  { src: "monke.mp4", user: "monke", collab: "joren.desmedt", duoAvatar: "monke_duo.png", audioThumb: "monke_audio.png", follow: true, commentBar: false,
-    caption: "CONSCIOUS NEW YEAR’S EVE ✨ …", likes: "75", comments: "10", reposts: "2", shares: "1.184" },
   { src: "toet.mp4", user: "humo.be", collab: "2 anderen", duoAvatar: "humo_duo.png", audioThumb: "humo_audio.png", reposter: "humo_pf.png", follow: true, commentBar: false,
     caption: "Teo is een echte spraakwaterval. Deze keer heeft hij Dina mee in de wagen", likes: "2.285", comments: "27", reposts: "17", shares: "80" },
-  // ---- pagina "Voorgesteld voor jou" (staat tussen reel 3 en reel 4) ----
+  { image: "reclame.jpg", imageSize: [1530, 2720], thumbImage: "shirts.jpg",
+    tags: [
+      { name: "rode mehdi",           product: "Kerstshirt \u201CRode Mehdi\u201D",           price: "\u20AC 24,95", box: [189, 1640, 491, 1720],  center: [260, 1550] },
+      { name: "jean-claude betlegem", product: "Kerstshirt \u201CJean-Claude Betlegem\u201D", price: "\u20AC 24,95", box: [455, 1785, 985, 1865],  center: [670, 1550] },
+      { name: "benito ramadan",       product: "Kerstshirt \u201CBenito Ramadan\u201D",       price: "\u20AC 24,95", box: [922, 1405, 1318, 1485], center: [1140, 1550] }
+    ],
+    user: "stoutesanta", avatar: "stoutesanta.jpg", ring: true, verified: true, follow: true,
+    caption: "Het foutste kerstcadeau van het jaar 🎅 Ontwerp je eigen shirt", cta: "Shoppen", ctaColor: "#c62f2f", sponsored: true,
+    likes: "", comments: "", reposts: "", shares: "" },
+  { src: "reel1.mp4", fullBar: true, user: "kasperdumoulin", avatar: "kasper.jpg", verified: false, follow: true, caption: "", likes: "4", comments: "0", reposts: "", shares: "", followedBy: "", sponsored: false },
+  { src: "crazy_music.mp4", user: "odwallatoro", avatar: "odwalla.jpg", ring: true, audioThumb: "odwalla_audio.jpg", follow: true,
+    caption: "2026年6月11日（木 …", likes: "7.732", comments: "670", reposts: "462", shares: "16,3 d.",
+    likedBy: "mayodrummer", likedOthers: "7.731", likedAvatars: ["mayo.png"] },
   { type: "suggest", title: "Voorgesteld voor jou", subtitle: "Volg accounts die je misschien kent",
     people: [
       { user: "lukas.lelie",     name: "Lukas Lelie",     avatar: "pf_lukas.jpg",      sub: "Gevolgd door jonasvdb + 12" },
@@ -55,20 +66,6 @@ window.REELS = [
       { user: "birgit.aertgeerts", name: "Birgit Aertgeerts", avatar: "pf_birgit.jpg",  sub: "Voorgesteld voor jou" },
       { user: "bert.janssens",     name: "Bert Janssens",     avatar: "pf_bert.jpg",    sub: "Gevolgd door willem.leyssens + 2" }
     ] },
-  { src: "crazy_music.mp4", user: "odwallatoro", avatar: "odwalla.jpg", ring: true, audioThumb: "odwalla_audio.jpg", follow: true,
-    caption: "2026年6月11日（木 …", likes: "7.732", comments: "670", reposts: "462", shares: "16,3 d.",
-    likedBy: "mayodrummer", likedOthers: "7.731", likedAvatars: ["mayo.png"] },
   { src: "redenen.mp4", user: "kasperdumoulin", avatar: "kasper.jpg", verified: false, follow: true,
-    caption: "5 redenen waarom De Ideale Wereld mij moet aannemen", likes: "128K", comments: "4.302", reposts: "2.918", shares: "31,4K", followedBy: "", sponsored: false },
-  // ---- reclame met een afbeelding  ----
-  // image: afbeelding in "videos" (9:16, bv. 1080x1920) · cta: tekst op de knop · ctaColor: kleur van de knop
-  { image: "reclame.jpg", imageSize: [1530, 2720], thumbImage: "shirts.jpg",
-    tags: [
-      { name: "rode mehdi",           product: "Kerstshirt \u201CRode Mehdi\u201D",           price: "\u20AC 24,95", box: [189, 1640, 491, 1720],  center: [260, 1550] },
-      { name: "jean-claude betlegem", product: "Kerstshirt \u201CJean-Claude Betlegem\u201D", price: "\u20AC 24,95", box: [455, 1785, 985, 1865],  center: [670, 1550] },
-      { name: "benito ramadan",       product: "Kerstshirt \u201CBenito Ramadan\u201D",       price: "\u20AC 24,95", box: [922, 1405, 1318, 1485], center: [1140, 1550] }
-    ],
-    user: "stoutesanta", avatar: "stoutesanta.jpg", ring: true, verified: true, follow: true,
-    caption: "Het foutste kerstcadeau van het jaar 🎅 Ontwerp je eigen shirt", cta: "Shoppen", ctaColor: "#c62f2f", sponsored: true,
-    likes: "", comments: "", reposts: "", shares: "" }
+    caption: "5 redenen waarom De Ideale Wereld mij moet aannemen", likes: "128K", comments: "4.302", reposts: "2.918", shares: "31,4K", followedBy: "", sponsored: false }
 ];
